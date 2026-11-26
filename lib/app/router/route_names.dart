@@ -14,4 +14,5 @@ abstract final class RouteNames {
   static const String mealsLog = '/meals-log';
   static const String alternatives = '/alternatives';
   static const String profileSetup = '/profile-setup';
+  static const String discover = '/discover';
 }
