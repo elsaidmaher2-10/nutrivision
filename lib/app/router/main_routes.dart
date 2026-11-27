@@ -6,6 +6,7 @@ import '../../features/scanner/presentation/views/meal_scanner_view.dart';
 import '../../features/scanner/presentation/views/meal_analysis_details_view.dart';
 import '../../features/alternatives/presentation/views/alternatives_view.dart';
 import '../../features/profile/presentation/views/profile_setup_view.dart';
+import '../../features/discover/presentation/views/discover_view.dart';
 
 List<RouteBase> get mainRoutes => [
   GoRoute(path: RouteNames.home, builder: (context, state) => const HomeView()),
@@ -19,4 +20,5 @@ List<RouteBase> get mainRoutes => [
   GoRoute(path: RouteNames.mealsLog, builder: (context, state) => const MealsLogView()),
   GoRoute(path: RouteNames.alternatives, builder: (context, state) => const AlternativesView()),
   GoRoute(path: RouteNames.profileSetup, builder: (context, state) => const ProfileSetupView()),
+  GoRoute(path: RouteNames.discover, builder: (context, state) => const DiscoverView()),
 ];
