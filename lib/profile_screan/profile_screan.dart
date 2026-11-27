@@ -62,11 +62,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
   }
 
   double get dailyCalories {
-    double multiplier = [
-      1.2,
-      1.375,
-      1.55,
-    ][activity];
+    double multiplier = [1.2, 1.375, 1.55][activity];
 
     double calories = bmr * multiplier;
 
@@ -83,13 +79,10 @@ class _NutritionScreenState extends State<NutritionScreen> {
 
   int get fats => (dailyCalories * 0.25 / 9).round();
 
-  int get carbs =>
-      ((dailyCalories - (protein * 4) - (fats * 9)) / 4).round();
+  int get carbs => ((dailyCalories - (protein * 4) - (fats * 9)) / 4).round();
 
   void editValue(String title, double current, Function(double) update) {
-    final controller = TextEditingController(
-      text: current.toStringAsFixed(0),
-    );
+    final controller = TextEditingController(text: current.toStringAsFixed(0));
 
     showDialog(
       context: context,
@@ -97,9 +90,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
         title: Text('تعديل $title'),
         content: TextField(
           controller: controller,
-          keyboardType: const TextInputType.numberWithOptions(
-            decimal: true,
-          ),
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
           decoration: InputDecoration(
             hintText: 'أدخل $title',
             border: const OutlineInputBorder(),
@@ -161,9 +152,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
           decoration: BoxDecoration(
             color: selected ? green : Colors.white,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: selected ? green : Colors.grey.shade200,
-            ),
+            border: Border.all(color: selected ? green : Colors.grey.shade200),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -188,20 +177,12 @@ class _NutritionScreenState extends State<NutritionScreen> {
     );
   }
 
-  Widget statCard(
-      String title,
-      String value,
-      String unit,
-      VoidCallback onTap,
-      ) {
+  Widget statCard(String title, String value, String unit, VoidCallback onTap) {
     return Expanded(
       child: GestureDetector(
         onTap: onTap,
         child: Container(
-          padding: const EdgeInsets.symmetric(
-            vertical: 13,
-            horizontal: 8,
-          ),
+          padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 8),
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(12),
@@ -211,10 +192,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
             children: [
               Text(
                 title,
-                style: const TextStyle(
-                  fontSize: 11,
-                  color: Colors.grey,
-                ),
+                style: const TextStyle(fontSize: 11, color: Colors.grey),
               ),
               const SizedBox(height: 8),
               Row(
@@ -231,10 +209,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
                   const SizedBox(width: 4),
                   Text(
                     unit,
-                    style: const TextStyle(
-                      fontSize: 10,
-                      color: Colors.grey,
-                    ),
+                    style: const TextStyle(fontSize: 10, color: Colors.grey),
                   ),
                 ],
               ),
@@ -251,13 +226,13 @@ class _NutritionScreenState extends State<NutritionScreen> {
   }
 
   Widget optionCard(
-      int index,
-      List<String> titles,
-      List<String> descriptions,
-      List<IconData> icons,
-      int selected,
-      Function(int) onSelect,
-      ) {
+    int index,
+    List<String> titles,
+    List<String> descriptions,
+    List<IconData> icons,
+    int selected,
+    Function(int) onSelect,
+  ) {
     bool isSelected = selected == index;
 
     return GestureDetector(
@@ -297,10 +272,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
                   const SizedBox(height: 4),
                   Text(
                     descriptions[index],
-                    style: const TextStyle(
-                      fontSize: 10,
-                      color: Colors.grey,
-                    ),
+                    style: const TextStyle(fontSize: 10, color: Colors.grey),
                   ),
                 ],
               ),
@@ -347,10 +319,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
             const SizedBox(height: 4),
             Text(
               title,
-              style: const TextStyle(
-                color: Colors.white70,
-                fontSize: 10,
-              ),
+              style: const TextStyle(color: Colors.white70, fontSize: 10),
             ),
           ],
         ),
@@ -376,10 +345,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
                   width: double.infinity,
                   color: const Color(0xFFE6E9D9),
                   child: Center(
-                    child: Text(
-                      emoji,
-                      style: const TextStyle(fontSize: 43),
-                    ),
+                    child: Text(emoji, style: const TextStyle(fontSize: 43)),
                   ),
                 ),
               ),
@@ -463,10 +429,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
                     const Spacer(),
                     const Text(
                       'خطتك الصحية تبدأ هنا',
-                      style: TextStyle(
-                        color: Colors.grey,
-                        fontSize: 10,
-                      ),
+                      style: TextStyle(color: Colors.grey, fontSize: 10),
                     ),
                     const SizedBox(width: 8),
                     const Icon(Icons.arrow_forward_ios, size: 13),
@@ -489,10 +452,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
                         ),
                         child: Row(
                           children: [
-                            const Icon(
-                              Icons.auto_awesome,
-                              color: green,
-                            ),
+                            const Icon(Icons.auto_awesome, color: green),
                             const SizedBox(width: 10),
                             const Expanded(
                               child: Column(
@@ -516,10 +476,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
                                 ],
                               ),
                             ),
-                            const Icon(
-                              Icons.check_circle,
-                              color: green,
-                            ),
+                            const Icon(Icons.check_circle, color: green),
                           ],
                         ),
                       ),
@@ -558,17 +515,11 @@ class _NutritionScreenState extends State<NutritionScreen> {
                       ),
 
                       // Personal information
-                      sectionTitle(
-                        'البيانات الشخصية',
-                        Icons.person_outline,
-                      ),
+                      sectionTitle('البيانات الشخصية', Icons.person_outline),
 
                       const Text(
                         'الجنس',
-                        style: TextStyle(
-                          fontSize: 11,
-                          color: Colors.grey,
-                        ),
+                        style: TextStyle(fontSize: 11, color: Colors.grey),
                       ),
                       const SizedBox(height: 8),
 
@@ -588,7 +539,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
                             'الوزن الحالي',
                             weight.toStringAsFixed(0),
                             'كجم',
-                                () => editValue('الوزن', weight, (v) {
+                            () => editValue('الوزن', weight, (v) {
                               setState(() {
                                 weight = v;
                                 saved = false;
@@ -600,7 +551,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
                             'العمر',
                             age.toString(),
                             'سنة',
-                                () => editValue('العمر', age.toDouble(), (v) {
+                            () => editValue('العمر', age.toDouble(), (v) {
                               setState(() {
                                 age = v.round();
                                 saved = false;
@@ -612,7 +563,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
                             'الطول',
                             height.toStringAsFixed(0),
                             'سم',
-                                () => editValue('الطول', height, (v) {
+                            () => editValue('الطول', height, (v) {
                               setState(() {
                                 height = v;
                                 saved = false;
@@ -630,13 +581,13 @@ class _NutritionScreenState extends State<NutritionScreen> {
 
                       ...List.generate(
                         activities.length,
-                            (index) => optionCard(
+                        (index) => optionCard(
                           index,
                           activities,
                           activityDescriptions,
                           activityIcons,
                           activity,
-                              (value) => setState(() {
+                          (value) => setState(() {
                             activity = value;
                             saved = false;
                           }),
@@ -644,14 +595,11 @@ class _NutritionScreenState extends State<NutritionScreen> {
                       ),
 
                       // Goal
-                      sectionTitle(
-                        'ما هو هدفك الغذائي؟',
-                        Icons.flag_outlined,
-                      ),
+                      sectionTitle('ما هو هدفك الغذائي؟', Icons.flag_outlined),
 
                       ...List.generate(
                         goals.length,
-                            (index) => optionCard(
+                        (index) => optionCard(
                           index,
                           goals,
                           [
@@ -661,7 +609,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
                           ],
                           goalIcons,
                           goal,
-                              (value) => setState(() {
+                          (value) => setState(() {
                             goal = value;
                             saved = false;
                           }),
@@ -676,10 +624,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
                           gradient: const LinearGradient(
-                            colors: [
-                              Color(0xFF087C54),
-                              Color(0xFF075D45),
-                            ],
+                            colors: [Color(0xFF087C54), Color(0xFF075D45)],
                           ),
                           borderRadius: BorderRadius.circular(13),
                         ),
@@ -778,12 +723,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
                                   'جم',
                                   Icons.egg_alt,
                                 ),
-                                macroCard(
-                                  'دهون',
-                                  fats,
-                                  'جم',
-                                  Icons.water_drop,
-                                ),
+                                macroCard('دهون', fats, 'جم', Icons.water_drop),
                                 macroCard(
                                   'كربوهيدرات',
                                   carbs,
@@ -797,23 +737,12 @@ class _NutritionScreenState extends State<NutritionScreen> {
                       ),
 
                       // Food recommendations
-                      sectionTitle(
-                        'وجبات مقترحة لك',
-                        Icons.restaurant_menu,
-                      ),
+                      sectionTitle('وجبات مقترحة لك', Icons.restaurant_menu),
 
                       Row(
                         children: [
-                          foodCard(
-                            'وجبة صحية',
-                            '🥗',
-                            'سلطة ودجاج مشوي',
-                          ),
-                          foodCard(
-                            'وجبة متوازنة',
-                            '🍲',
-                            'أرز وخضروات',
-                          ),
+                          foodCard('وجبة صحية', '🥗', 'سلطة ودجاج مشوي'),
+                          foodCard('وجبة متوازنة', '🍲', 'أرز وخضروات'),
                         ],
                       ),
 
@@ -864,10 +793,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
                       const Center(
                         child: Text(
                           'صحتك تبدأ بخطوة صغيرة كل يوم 💚',
-                          style: TextStyle(
-                            color: Colors.grey,
-                            fontSize: 10,
-                          ),
+                          style: TextStyle(color: Colors.grey, fontSize: 10),
                         ),
                       ),
 

@@ -8,10 +8,7 @@ abstract final class AppRouter {
   static final GoRouter router = GoRouter(
     initialLocation: RouteNames.splash,
     debugLogDiagnostics: false,
-    routes: [
-      ...authRoutes,
-      ...mainRoutes,
-    ],
+    routes: [...authRoutes, ...mainRoutes],
     errorBuilder: (context, state) => Scaffold(
       body: Center(
         child: Column(
@@ -21,12 +18,19 @@ abstract final class AppRouter {
             const SizedBox(height: 16),
             const Text(
               'حدث خطأ في الصفحة',
-              style: TextStyle(fontFamily: 'Cairo', fontSize: 18, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                fontFamily: 'Cairo',
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
             ),
             const SizedBox(height: 16),
             ElevatedButton(
               onPressed: () => context.go(RouteNames.home),
-              child: const Text('العودة للرئيسية', style: TextStyle(fontFamily: 'Cairo')),
+              child: const Text(
+                'العودة للرئيسية',
+                style: TextStyle(fontFamily: 'Cairo'),
+              ),
             ),
           ],
         ),

@@ -8,10 +8,7 @@ class StorageService {
 
   Reference? ref(String path) => _storage?.ref(path);
 
-  Future<String> uploadFile({
-    required String path,
-    required File file,
-  }) async {
+  Future<String> uploadFile({required String path, required File file}) async {
     if (_storage == null) return '';
     final r = _storage.ref(path);
     final task = await r.putFile(file);

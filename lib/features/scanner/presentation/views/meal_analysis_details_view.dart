@@ -67,7 +67,6 @@ class _NavEntry {
   final String route;
 }
 
-
 enum AllergyLevel { safe, warning, info }
 
 /// عنصر غذائي دقيق (ألياف، صوديوم، حديد...).
@@ -160,94 +159,86 @@ class MealAnalysis {
   int get fatPercent => _pct(fatG * 9);
 }
 
-
 /// بيانات تجريبية لشاشة تفاصيل التحليل.
 /// لما الـ AI يجهز: ارجع MealAnalysis حقيقي من الـ API بدل الدالة دي.
 abstract final class MealAnalysisSamples {
   static MealAnalysis koshary({String? name}) => MealAnalysis(
-        name: name ?? 'طبق كشري مصري متوسط',
-        description: 'مع صلصة الطماطم الحارة ودقوس والثوم المقرمش',
-        category: 'غداء',
-        tag: 'طاقة عالية',
-        confidencePercent: 96,
-        calories: 450,
-        analyzedAgo: 'دقيقتين',
-        proteinG: 28,
-        carbsG: 55,
-        fatG: 14,
-        micros: const [
-          MicroNutrient(
-            name: 'الألياف الغذائية',
-            value: '8 جم',
-            note: 'ممتاز للهضم',
-            icon: Icons.grass_rounded,
-          ),
-          MicroNutrient(
-            name: 'الصوديوم',
-            value: '620 ملغ',
-            note: 'متوسطة الملوحة',
-            icon: Icons.water_drop_outlined,
-          ),
-          MicroNutrient(
-            name: 'الحديد',
-            value: '4.2 ملغ',
-            note: '23% احتياج يومي',
-            icon: Icons.bolt_rounded,
-          ),
-          MicroNutrient(
-            name: 'الكالسيوم',
-            value: '95 ملغ',
-            note: '10% احتياج يومي',
-            icon: Icons.bolt_outlined,
-          ),
-          MicroNutrient(
-            name: 'فيتامين C',
-            value: '18 ملغ',
-            note: 'من الصلصة والدقوس',
-            icon: Icons.wb_sunny_outlined,
-            badge: 'جيد جداً',
-          ),
-        ],
-        healthTitle: 'التقييم الصحي للوجبة',
-        healthText:
-            'وجبة طاقة عالية - غنية بالألياف والبروتين النباتي. تمنحك هذه '
-            'الوجبة دفعة مستدامة من الطاقة بفضل تنوع الحبوب والعدس، مع '
-            'توفير نسبة ممتازة من الألياف الداعمة لصحة الأمعاء.',
-        allergies: const [
-          AllergyNote(
-            text: 'خالي من الجلوتين (معكرونة بديلة)',
-            level: AllergyLevel.safe,
-          ),
-          AllergyNote(
-            text: 'يحتوي على بصل وثوم',
-            level: AllergyLevel.warning,
-          ),
-          AllergyNote(
-            text: 'مضافات زيوت نباتية مقلية',
-            level: AllergyLevel.info,
-          ),
-        ],
-        suggestions: const [
-          CalorieSuggestion(
-            title: 'تقليل كمية الزيت المقلي',
-            delta: '-65 سعرة',
-            description:
-                'استخدام بصل مقرمش مخبوز بالفرن بدلاً من المقلي بالزيت الغزير '
-                'للحفاظ على القوام المقرمش بسعرات أقل.',
-            icon: Icons.trending_down_rounded,
-          ),
-          CalorieSuggestion(
-            title: 'مضاعفة نسبة العدس البني',
-            delta: '-40 سعرة + بروتين إضافي',
-            description:
-                'تقليل نسبة الأرز الأبيض وزيادة حصة العدس البني لرفع القيمة '
-                'الغذائية وإبطاء امتصاص الكربوهيدرات.',
-            icon: Icons.swap_horiz_rounded,
-          ),
-        ],
-      );
+    name: name ?? 'طبق كشري مصري متوسط',
+    description: 'مع صلصة الطماطم الحارة ودقوس والثوم المقرمش',
+    category: 'غداء',
+    tag: 'طاقة عالية',
+    confidencePercent: 96,
+    calories: 450,
+    analyzedAgo: 'دقيقتين',
+    proteinG: 28,
+    carbsG: 55,
+    fatG: 14,
+    micros: const [
+      MicroNutrient(
+        name: 'الألياف الغذائية',
+        value: '8 جم',
+        note: 'ممتاز للهضم',
+        icon: Icons.grass_rounded,
+      ),
+      MicroNutrient(
+        name: 'الصوديوم',
+        value: '620 ملغ',
+        note: 'متوسطة الملوحة',
+        icon: Icons.water_drop_outlined,
+      ),
+      MicroNutrient(
+        name: 'الحديد',
+        value: '4.2 ملغ',
+        note: '23% احتياج يومي',
+        icon: Icons.bolt_rounded,
+      ),
+      MicroNutrient(
+        name: 'الكالسيوم',
+        value: '95 ملغ',
+        note: '10% احتياج يومي',
+        icon: Icons.bolt_outlined,
+      ),
+      MicroNutrient(
+        name: 'فيتامين C',
+        value: '18 ملغ',
+        note: 'من الصلصة والدقوس',
+        icon: Icons.wb_sunny_outlined,
+        badge: 'جيد جداً',
+      ),
+    ],
+    healthTitle: 'التقييم الصحي للوجبة',
+    healthText:
+        'وجبة طاقة عالية - غنية بالألياف والبروتين النباتي. تمنحك هذه '
+        'الوجبة دفعة مستدامة من الطاقة بفضل تنوع الحبوب والعدس، مع '
+        'توفير نسبة ممتازة من الألياف الداعمة لصحة الأمعاء.',
+    allergies: const [
+      AllergyNote(
+        text: 'خالي من الجلوتين (معكرونة بديلة)',
+        level: AllergyLevel.safe,
+      ),
+      AllergyNote(text: 'يحتوي على بصل وثوم', level: AllergyLevel.warning),
+      AllergyNote(text: 'مضافات زيوت نباتية مقلية', level: AllergyLevel.info),
+    ],
+    suggestions: const [
+      CalorieSuggestion(
+        title: 'تقليل كمية الزيت المقلي',
+        delta: '-65 سعرة',
+        description:
+            'استخدام بصل مقرمش مخبوز بالفرن بدلاً من المقلي بالزيت الغزير '
+            'للحفاظ على القوام المقرمش بسعرات أقل.',
+        icon: Icons.trending_down_rounded,
+      ),
+      CalorieSuggestion(
+        title: 'مضاعفة نسبة العدس البني',
+        delta: '-40 سعرة + بروتين إضافي',
+        description:
+            'تقليل نسبة الأرز الأبيض وزيادة حصة العدس البني لرفع القيمة '
+            'الغذائية وإبطاء امتصاص الكربوهيدرات.',
+        icon: Icons.swap_horiz_rounded,
+      ),
+    ],
+  );
 }
-
 
 /// أول كارت: صورة الوجبة + الاسم + السعرات + شارة ثقة الذكاء الاصطناعي.
 class AnalysisHeroCard extends StatelessWidget {
@@ -470,7 +461,6 @@ class _Stat extends StatelessWidget {
   }
 }
 
-
 /// كارت الماكروز: بروتين / كربوهيدرات / دهون مع أشرطة نسب.
 class AnalysisMacrosCard extends StatelessWidget {
   const AnalysisMacrosCard({required this.analysis, super.key});
@@ -609,7 +599,6 @@ class _MacroRow extends StatelessWidget {
   }
 }
 
-
 /// كارت المغذيات الدقيقة: شبكة من عمودين، والعنصر اللي ليه badge ياخد عرض كامل.
 class AnalysisMicrosCard extends StatelessWidget {
   const AnalysisMicrosCard({required this.micros, super.key});
@@ -711,8 +700,10 @@ class _MicroTile extends StatelessWidget {
               ),
               if (item.badge != null)
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 4,
+                  ),
                   decoration: BoxDecoration(
                     color: AppColors.softMint,
                     borderRadius: BorderRadius.circular(999),
@@ -734,7 +725,6 @@ class _MicroTile extends StatelessWidget {
     );
   }
 }
-
 
 /// الكارت الأخضر: التقييم الصحي للوجبة.
 class AnalysisHealthCard extends StatelessWidget {
@@ -804,7 +794,6 @@ class AnalysisHealthCard extends StatelessWidget {
   }
 }
 
-
 /// كارت تنبيهات الحساسية والمكونات.
 class AnalysisAllergyCard extends StatelessWidget {
   const AnalysisAllergyCard({required this.notes, super.key});
@@ -845,16 +834,16 @@ class _NoteChip extends StatelessWidget {
   final AllergyNote note;
 
   IconData get _icon => switch (note.level) {
-        AllergyLevel.safe => Icons.check_circle_outline_rounded,
-        AllergyLevel.warning => Icons.warning_amber_rounded,
-        AllergyLevel.info => Icons.info_outline_rounded,
-      };
+    AllergyLevel.safe => Icons.check_circle_outline_rounded,
+    AllergyLevel.warning => Icons.warning_amber_rounded,
+    AllergyLevel.info => Icons.info_outline_rounded,
+  };
 
   Color get _color => switch (note.level) {
-        AllergyLevel.safe => AppColors.primary,
-        AllergyLevel.warning => AppColors.orange,
-        AllergyLevel.info => AppColors.outline,
-      };
+    AllergyLevel.safe => AppColors.primary,
+    AllergyLevel.warning => AppColors.orange,
+    AllergyLevel.info => AppColors.outline,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -884,7 +873,6 @@ class _NoteChip extends StatelessWidget {
     );
   }
 }
-
 
 /// كارت اقتراحات بدائل ذكية لتخفيض السعرات.
 class AnalysisSuggestionsCard extends StatelessWidget {
@@ -1004,7 +992,6 @@ class _SuggestionTile extends StatelessWidget {
   }
 }
 
-
 /// زرارين تحت: حفظ في سجل الطعام | تعديل الحصص
 class AnalysisBottomActions extends StatelessWidget {
   const AnalysisBottomActions({
@@ -1093,7 +1080,6 @@ class _ActionButton extends StatelessWidget {
     );
   }
 }
-
 
 /// شاشة "تفاصيل التحليل المتقدم".
 class MealAnalysisDetailsView extends StatelessWidget {

@@ -15,8 +15,7 @@ class FirestoreService {
     String path,
     Map<String, dynamic> data, {
     bool merge = true,
-  }) async =>
-      _db?.doc(path).set(data, SetOptions(merge: merge));
+  }) async => _db?.doc(path).set(data, SetOptions(merge: merge));
 
   Future<void> updateDoc(String path, Map<String, dynamic> data) async =>
       _db?.doc(path).update(data);
