@@ -15,6 +15,7 @@ abstract class AuthRepository {
   });
 
   Future<Either<Failure, Unit>> forgotPassword(String email);
+  Future<Either<Failure, UserCredential>> signInWithGoogle();
 
   Future<Either<Failure, Unit>> signOut();
 

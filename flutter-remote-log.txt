@@ -1,0 +1,29 @@
+
+[1/5] Checking prerequisites
+Ù£ô Node.js, Git, GitHub CLI and project look good
+
+[2/5] Pushing your project to GitHub
+Ù£ô Committed 2 changed file(s) on main
+Ù£ô Pushed main to elsaidmaher2-10/nutrivision
+
+[3/5] Starting the macOS runner
+Ù?Î Waiting for GitHub to register the workflow
+Ù£ô Workflow registered (1s)
+Ù?Î Waiting for the runner to pick up the job
+Ù£ô Runner started: https://github.com/elsaidmaher2-10/nutrivision/actions/runs/42396726925 (1s)
+
+[4/5] Building the app and starting the simulator (the first run takes a while; later runs are faster thanks to caching)
+Ù?Î Building on the macOS runner
+Ù?Î Building Flutter iOS application...
+Ù?Î Flutter Simulator is live
+Ù£ô Simulator is live (7m 44s)
+
+[5/5] Open the simulator
+
+  Ùù? Your Flutter app is live in the iOS Simulator
+
+  https://board-hampton-signed-class.trycloudflare.com/?k=2lc0gTMcgZqbIhNx1h1v8wZ7fhOv2I2b
+
+  Anyone with this link can use the simulator. Stop it with: flutter-remote down
+
+

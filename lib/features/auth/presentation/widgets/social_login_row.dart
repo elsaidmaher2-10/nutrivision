@@ -15,7 +15,11 @@ class SocialLoginRow extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 12),
               child: Text(
                 'أو المتابعة باستخدام',
-                style: TextStyle(fontFamily: 'Cairo', fontSize: 13, color: AppColors.textSecondary),
+                style: TextStyle(
+                  fontFamily: 'Cairo',
+                  fontSize: 13,
+                  color: AppColors.textSecondary,
+                ),
               ),
             ),
             Expanded(child: Divider(color: AppColors.outlineVariant)),
@@ -25,9 +29,10 @@ class SocialLoginRow extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            _SocialBtn(icon: Icons.g_mobiledata, label: 'Google'),
-            const SizedBox(width: 16),
-            _SocialBtn(icon: Icons.apple, label: 'Apple'),
+            _SocialBtn(
+              icon: 'http://pngimg.com/uploads/google/google_PNG19635.png',
+              label: 'Google',
+            ),
           ],
         ),
       ],
@@ -37,15 +42,21 @@ class SocialLoginRow extends StatelessWidget {
 
 class _SocialBtn extends StatelessWidget {
   const _SocialBtn({required this.icon, required this.label});
-  final IconData icon;
+  final String icon;
   final String label;
 
   @override
   Widget build(BuildContext context) {
     return OutlinedButton.icon(
       onPressed: () {},
-      icon: Icon(icon, size: 20),
-      label: Text(label, style: const TextStyle(fontFamily: 'Cairo', fontWeight: FontWeight.w600)),
+      icon: Image.network(width: 20, height: 20, icon, fit: BoxFit.cover),
+      label: Text(
+        label,
+        style: const TextStyle(
+          fontFamily: 'Cairo',
+          fontWeight: FontWeight.w600,
+        ),
+      ),
       style: OutlinedButton.styleFrom(
         foregroundColor: AppColors.onSurface,
         side: const BorderSide(color: AppColors.outlineVariant),

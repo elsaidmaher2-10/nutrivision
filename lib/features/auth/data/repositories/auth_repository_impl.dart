@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import '../../../../core/error/failures.dart';
 import '../../../../core/services/auth_service.dart';
 import '../../domain/repositories/auth_repository.dart';
@@ -23,20 +24,18 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<Either<Failure, UserCredential>> signIn({
     required String email,
     required String password,
-  }) =>
-      _guard(() => _auth.signInWithEmail(email: email, password: password));
+  }) => _guard(() => _auth.signInWithEmail(email: email, password: password));
 
   @override
   Future<Either<Failure, UserCredential>> register({
     required String name,
     required String email,
     required String password,
-  }) =>
-      _guard(() async {
-        final c = await _auth.registerWithEmail(email: email, password: password);
-        await _auth.updateDisplayName(name);
-        return c;
-      });
+  }) => _guard(() async {
+    final c = await _auth.registerWithEmail(email: email, password: password);
+    await _auth.updateDisplayName(name);
+    return c;
+  });
 
   @override
   Future<Either<Failure, Unit>> forgotPassword(String email) =>
@@ -46,15 +45,30 @@ class AuthRepositoryImpl implements AuthRepository {
       });
 
   @override
-  Future<Either<Failure, Unit>> signOut() =>
-      _guard(() async {
-        await _auth.signOut();
-        return unit;
-      });
+  Future<Either<Failure, Unit>> signOut() => _guard(() async {
+    await _auth.signOut();
+    return unit;
+  });
 
   @override
   User? get currentUser => _auth.currentUser;
 
   @override
   Stream<User?> get authState => _auth.authStateChanges;
+
+  @override
+  @override
+  Future<Either<Failure, UserCredential>> signInWithGoogle() {
+    return _guard(() async {
+      final googleUser = await GoogleSignIn.instance.authenticate();
+
+      final googleAuth = googleUser.authentication;
+
+      final credential = GoogleAuthProvider.credential(
+        idToken: googleAuth.idToken,
+      );
+
+      return await _auth.signInWithCredential(credential);
+    });
+  }
 }

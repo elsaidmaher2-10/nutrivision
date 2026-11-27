@@ -16,11 +16,7 @@ class WelcomeCtaButtons extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        NutriButton(
-          label: 'إنشاء حساب مجاني',
-          onPressed: onCreateAccount,
-          icon: Icons.rocket_launch_rounded,
-        ),
+        NutriButton(label: 'إنشاء حساب ', onPressed: onCreateAccount),
         const SizedBox(height: 12),
         NutriButton(
           label: 'تسجيل الدخول',
