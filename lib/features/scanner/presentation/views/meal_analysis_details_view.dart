@@ -16,17 +16,13 @@ class _DetailsBottomNav extends StatelessWidget {
   static const List<_NavEntry> _entries = [
     _NavEntry(Icons.home_rounded, 'الرئيسية', RouteNames.home),
     _NavEntry(Icons.restaurant_menu_rounded, 'سجل الطعام', RouteNames.mealsLog),
-    _NavEntry(Icons.explore_outlined, 'اكتشف', RouteNames.alternatives),
-    _NavEntry(Icons.account_circle_outlined, 'حسابي', RouteNames.profileSetup),
+    _NavEntry(Icons.explore_outlined, 'اكتشف', RouteNames.discover),
+    _NavEntry(Icons.account_circle_outlined, 'حسابي', RouteNames.profile),
   ];
 
   void _onTap(BuildContext context, int index) {
     if (index == currentIndex) return;
-    if (index == 0) {
-      context.go(RouteNames.home);
-    } else {
-      context.push(_entries[index].route);
-    }
+    context.go(_entries[index].route);
   }
 
   @override
@@ -393,7 +389,7 @@ class _MealImage extends StatelessWidget {
             : Image.network(
                 url!,
                 fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => placeholder,
+                errorBuilder: (_, _, _) => placeholder,
               ),
       ),
     );
@@ -1131,7 +1127,13 @@ class MealAnalysisDetailsView extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _TitleRow(
-                onBack: () => context.pop(),
+                onBack: () {
+                  if (context.canPop()) {
+                    context.pop();
+                  } else {
+                    context.go(RouteNames.home);
+                  }
+                },
                 onShare: () => _toast(context, 'المشاركة قريباً'),
               ),
               const SizedBox(height: 16),

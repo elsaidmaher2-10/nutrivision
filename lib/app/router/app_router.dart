@@ -6,7 +6,7 @@ import 'main_routes.dart';
 
 abstract final class AppRouter {
   static final GoRouter router = GoRouter(
-    initialLocation: RouteNames.discover, // TEMP: preview discover screen
+    initialLocation: RouteNames.splash,
     debugLogDiagnostics: false,
     routes: [
       ...authRoutes,

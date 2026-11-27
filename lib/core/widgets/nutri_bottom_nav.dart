@@ -32,7 +32,7 @@ class NutriBottomNav extends StatelessWidget {
               NutriNavBarItem(icon: Icons.home_rounded, label: 'الرئيسية', isSelected: currentIndex == 0, onTap: () => onTap(0)),
               NutriNavBarItem(icon: Icons.local_dining_rounded, label: 'وجباتي', isSelected: currentIndex == 1, onTap: () => onTap(1)),
               NutriScanButton(onTap: () => onTap(2)),
-              NutriNavBarItem(icon: Icons.eco_rounded, label: 'بدائل', isSelected: currentIndex == 3, onTap: () => onTap(3)),
+              NutriNavBarItem(icon: Icons.explore_rounded, label: 'اكتشف', isSelected: currentIndex == 3, onTap: () => onTap(3)),
               NutriNavBarItem(icon: Icons.person_rounded, label: 'حسابي', isSelected: currentIndex == 4, onTap: () => onTap(4)),
             ],
           ),

@@ -1,12 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../../app/router/route_names.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/widgets/nutri_app_bar.dart';
+import '../../../../../core/widgets/nutri_bottom_nav.dart';
 import '../widgets/meals_log_day_summary.dart';
 import '../widgets/meal_section_card.dart';
 
 class MealsLogView extends StatelessWidget {
   const MealsLogView({super.key});
+
+  void _onTab(BuildContext context, int i) {
+    switch (i) {
+      case 0:
+        context.go(RouteNames.home);
+      case 1:
+        break;
+      case 2:
+        context.push(RouteNames.scanner);
+      case 3:
+        context.go(RouteNames.discover);
+      case 4:
+        context.go(RouteNames.profile);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +33,13 @@ class MealsLogView extends StatelessWidget {
         title: 'سجل الوجبات اليومي',
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_rounded),
-          onPressed: () => context.pop(),
+          onPressed: () {
+            if (context.canPop()) {
+              context.pop();
+            } else {
+              context.go(RouteNames.home);
+            }
+          },
         ),
       ),
       body: const SafeArea(
@@ -50,6 +73,10 @@ class MealsLogView extends StatelessWidget {
             ],
           ),
         ),
+      ),
+      bottomNavigationBar: NutriBottomNav(
+        currentIndex: 1,
+        onTap: (i) => _onTab(context, i),
       ),
     );
   }

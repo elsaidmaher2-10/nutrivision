@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../app/router/route_names.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../widgets/discover_app_bar.dart';
 import '../widgets/discover_bottom_nav.dart';
@@ -17,7 +18,7 @@ class DiscoverView extends StatefulWidget {
 
 class _DiscoverViewState extends State<DiscoverView> {
   int _selectedFilterIndex = 0;
-  int _tab = 2; // "اكتشف" is index 2 (الرئيسية=0, سجل الطعام=1, اكتشف=2, حسابي=3)
+  final int _tab = 2; // "اكتشف" is index 2 (الرئيسية=0, سجل الطعام=1, اكتشف=2, حسابي=3)
 
   final _filters = const [
     'الكل',
@@ -28,12 +29,15 @@ class _DiscoverViewState extends State<DiscoverView> {
   ];
 
   void _onTab(int i) {
-    if (i == 0) {
-      context.go('/home');
-    } else if (i == 1) {
-      context.go('/meals-log');
-    } else {
-      setState(() => _tab = i);
+    switch (i) {
+      case 0:
+        context.go(RouteNames.home);
+      case 1:
+        context.go(RouteNames.mealsLog);
+      case 2:
+        break;
+      case 3:
+        context.go(RouteNames.profile);
     }
   }
 

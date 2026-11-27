@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../../app/router/route_names.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/widgets/nutri_app_bar.dart';
 import '../widgets/alternatives_intro_banner.dart';
@@ -16,7 +17,13 @@ class AlternativesView extends StatelessWidget {
         title: 'بدائل صحية ذكية',
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_rounded),
-          onPressed: () => context.pop(),
+          onPressed: () {
+            if (context.canPop()) {
+              context.pop();
+            } else {
+              context.go(RouteNames.discover);
+            }
+          },
         ),
       ),
       body: const SafeArea(

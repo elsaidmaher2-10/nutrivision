@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../../app/router/route_names.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/di/injection_container.dart';
 import '../../../../../core/widgets/nutri_bottom_nav.dart';
@@ -16,8 +17,20 @@ class HomeView extends StatefulWidget {
 }
 
 class _HomeViewState extends State<HomeView> {
-  int _tab = 0;
-  void _onTab(int i) => i == 2 ? context.push('/scanner') : setState(() => _tab = i);
+  void _onTab(int i) {
+    switch (i) {
+      case 0:
+        break;
+      case 1:
+        context.go(RouteNames.mealsLog);
+      case 2:
+        context.push(RouteNames.scanner);
+      case 3:
+        context.go(RouteNames.discover);
+      case 4:
+        context.go(RouteNames.profile);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +44,7 @@ class _HomeViewState extends State<HomeView> {
             builder: (_, state) => HomeContent(state: state),
           ),
         ),
-        bottomNavigationBar: NutriBottomNav(currentIndex: _tab, onTap: _onTab),
+        bottomNavigationBar: NutriBottomNav(currentIndex: 0, onTap: _onTab),
       ),
     );
   }

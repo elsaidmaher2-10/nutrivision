@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../../app/router/route_names.dart';
 import '../../../../core/constants/app_colors.dart';
 import 'alternative_card.dart';
 
@@ -23,12 +25,15 @@ class HealthyAlternativesSection extends StatelessWidget {
                 color: AppColors.onSurface,
               ),
             ),
-            Text(
-              'عرض الكل',
-              style: GoogleFonts.cairo(
-                fontSize: 15,
-                fontWeight: FontWeight.w600,
-                color: AppColors.primary,
+            GestureDetector(
+              onTap: () => context.push(RouteNames.alternatives),
+              child: Text(
+                'عرض الكل',
+                style: GoogleFonts.cairo(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.primary,
+                ),
               ),
             ),
           ],

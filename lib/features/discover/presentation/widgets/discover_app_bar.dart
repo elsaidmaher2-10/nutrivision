@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../../app/router/route_names.dart';
 import '../../../../core/constants/app_colors.dart';
 
 class DiscoverAppBar extends StatelessWidget implements PreferredSizeWidget {
@@ -79,17 +81,20 @@ class DiscoverAppBar extends StatelessWidget implements PreferredSizeWidget {
                       onPressed: () {},
                     ),
                     const SizedBox(width: 8),
-                    Container(
-                      width: 32,
-                      height: 32,
-                      decoration: const BoxDecoration(
-                        color: AppColors.primary,
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(
-                        Icons.person_outline_rounded,
-                        color: Colors.white,
-                        size: 18,
+                    GestureDetector(
+                      onTap: () => context.go(RouteNames.profile),
+                      child: Container(
+                        width: 32,
+                        height: 32,
+                        decoration: const BoxDecoration(
+                          color: AppColors.primary,
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.person_outline_rounded,
+                          color: Colors.white,
+                          size: 18,
+                        ),
                       ),
                     ),
                   ],

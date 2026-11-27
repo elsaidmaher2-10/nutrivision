@@ -13,6 +13,7 @@ abstract final class RouteNames {
   static const String mealDetails = '/meal-details';
   static const String mealsLog = '/meals-log';
   static const String alternatives = '/alternatives';
+  static const String profile = '/profile';
   static const String profileSetup = '/profile-setup';
   static const String discover = '/discover';
 }

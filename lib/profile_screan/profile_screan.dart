@@ -1,32 +1,11 @@
-
 import 'package:flutter/material.dart';
-
-void main() {
-  runApp(const NutriVisionApp());
-}
+import 'package:go_router/go_router.dart';
+import '../app/router/route_names.dart';
+import '../core/widgets/nutri_bottom_nav.dart';
 
 const Color green = Color(0xFF087C54);
 const Color lightGreen = Color(0xFFE5F6EE);
 const Color bg = Color(0xFFF5F9F5);
-
-class NutriVisionApp extends StatelessWidget {
-  const NutriVisionApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'NutriVision',
-      theme: ThemeData(
-        useMaterial3: true,
-        fontFamily: 'Arial',
-        scaffoldBackgroundColor: bg,
-        colorScheme: ColorScheme.fromSeed(seedColor: green),
-      ),
-      home: const NutritionScreen(),
-    );
-  }
-}
 
 class NutritionScreen extends StatefulWidget {
   const NutritionScreen({super.key});
@@ -76,7 +55,6 @@ class _NutritionScreenState extends State<NutritionScreen> {
     Icons.fitness_center,
   ];
 
-  // حساب السعرات الحرارية
   double get bmr {
     double result = (10 * weight) + (6.25 * height) - (5 * age);
 
@@ -108,7 +86,6 @@ class _NutritionScreenState extends State<NutritionScreen> {
   int get carbs =>
       ((dailyCalories - (protein * 4) - (fats * 9)) / 4).round();
 
-  // تعديل البيانات الشخصية
   void editValue(String title, double current, Function(double) update) {
     final controller = TextEditingController(
       text: current.toStringAsFixed(0),
@@ -352,7 +329,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
         margin: const EdgeInsets.symmetric(horizontal: 3),
         padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 3),
         decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.12),
+          color: Colors.white.withValues(alpha: 0.12),
           borderRadius: BorderRadius.circular(10),
         ),
         child: Column(
@@ -443,6 +420,24 @@ class _NutritionScreenState extends State<NutritionScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
+        backgroundColor: bg,
+        bottomNavigationBar: NutriBottomNav(
+          currentIndex: 4,
+          onTap: (i) {
+            switch (i) {
+              case 0:
+                context.go(RouteNames.home);
+              case 1:
+                context.go(RouteNames.mealsLog);
+              case 2:
+                context.push(RouteNames.scanner);
+              case 3:
+                context.go(RouteNames.discover);
+              case 4:
+                break;
+            }
+          },
+        ),
         body: SafeArea(
           child: Column(
             children: [

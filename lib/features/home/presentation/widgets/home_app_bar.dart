@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../../app/router/route_names.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/widgets/nutri_app_bar.dart';
 
@@ -21,7 +22,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
         Padding(
           padding: const EdgeInsets.only(left: 16.0),
           child: GestureDetector(
-            onTap: () => context.push('/profile-setup'),
+            onTap: () => context.go(RouteNames.profile),
             child: const CircleAvatar(
               radius: 18,
               backgroundColor: AppColors.primary,
