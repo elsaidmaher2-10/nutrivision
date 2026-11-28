@@ -16,6 +16,7 @@ class RecipeCard extends StatelessWidget {
     required this.proteinGrams,
     required this.isExpanded,
     required this.ingredients,
+    this.onViewPreparation,
     super.key,
   });
 
@@ -29,6 +30,7 @@ class RecipeCard extends StatelessWidget {
   final int proteinGrams;
   final bool isExpanded;
   final List<String> ingredients;
+  final VoidCallback? onViewPreparation;
 
   @override
   Widget build(BuildContext context) {
@@ -79,7 +81,7 @@ class RecipeCard extends StatelessWidget {
                 const SizedBox(height: 16),
 
                 // CTA button
-                _CtaButton(isExpanded: isExpanded),
+                _CtaButton(onPressed: onViewPreparation),
               ],
             ),
           ),
@@ -355,22 +357,18 @@ class _IngredientsPanel extends StatelessWidget {
 }
 
 class _CtaButton extends StatelessWidget {
-  const _CtaButton({required this.isExpanded});
-  final bool isExpanded;
+  const _CtaButton({this.onPressed});
+  final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {
-    final isPrimary = isExpanded;
-    final fgColor = isPrimary ? Colors.white : AppColors.primary;
-
     return SizedBox(
       height: 48,
       child: ElevatedButton(
-        onPressed: () {},
+        onPressed: onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor:
-              isPrimary ? AppColors.primary : AppColors.surfaceContainerLow,
-          foregroundColor: fgColor,
+          backgroundColor: AppColors.primary,
+          foregroundColor: Colors.white,
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
@@ -385,15 +383,15 @@ class _CtaButton extends StatelessWidget {
               style: GoogleFonts.cairo(
                 fontSize: 15,
                 fontWeight: FontWeight.w700,
-                color: fgColor,
+                color: Colors.white,
               ),
             ),
             const SizedBox(width: 8),
             // Always point left (←)
-            Icon(
+            const Icon(
               Icons.west_rounded,
               size: 16,
-              color: fgColor,
+              color: Colors.white,
             ),
           ],
         ),
