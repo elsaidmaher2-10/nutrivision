@@ -34,17 +34,35 @@ Future<void> setupLocator() async {
   } catch (_) {}
 
   getIt.registerLazySingleton<AuthService>(() => AuthService(auth));
-  getIt.registerLazySingleton<FirestoreService>(() => FirestoreService(firestore));
+  getIt.registerLazySingleton<FirestoreService>(
+    () => FirestoreService(firestore),
+  );
   getIt.registerLazySingleton<StorageService>(() => StorageService(storage));
-  getIt.registerLazySingleton<UserSessionService>(() => UserSessionService(auth));
+  getIt.registerLazySingleton<UserSessionService>(
+    () => UserSessionService(auth),
+  );
 
-  getIt.registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(getIt<AuthService>()));
-  getIt.registerLazySingleton<NutritionRepository>(() => NutritionRepositoryImpl(getIt<FirestoreService>()));
-  getIt.registerLazySingleton<ProfileRepository>(() => ProfileRepositoryImpl(getIt<FirestoreService>()));
+  getIt.registerLazySingleton<AuthRepository>(
+    () => AuthRepositoryImpl(getIt<AuthService>()),
+  );
+  getIt.registerLazySingleton<NutritionRepository>(
+    () => NutritionRepositoryImpl(getIt<FirestoreService>()),
+  );
+  getIt.registerLazySingleton<ProfileRepository>(
+    () => ProfileRepositoryImpl(getIt<FirestoreService>()),
+  );
 
   getIt.registerFactory<LoginCubit>(() => LoginCubit(getIt<AuthRepository>()));
-  getIt.registerFactory<RegisterCubit>(() => RegisterCubit(getIt<AuthRepository>()));
-  getIt.registerFactory<ForgotPasswordCubit>(() => ForgotPasswordCubit(getIt<AuthRepository>()));
-  getIt.registerFactory<HomeCubit>(() => HomeCubit(getIt<NutritionRepository>(), getIt<UserSessionService>()));
-  getIt.registerFactory<ProfileCubit>(() => ProfileCubit(getIt<ProfileRepository>(), getIt<UserSessionService>()));
+  getIt.registerFactory<RegisterCubit>(
+    () => RegisterCubit(getIt<AuthRepository>()),
+  );
+  getIt.registerFactory<ForgotPasswordCubit>(
+    () => ForgotPasswordCubit(getIt<AuthRepository>()),
+  );
+  getIt.registerFactory<HomeCubit>(
+    () => HomeCubit(getIt<NutritionRepository>(), getIt<UserSessionService>()),
+  );
+  getIt.registerFactory<ProfileCubit>(
+    () => ProfileCubit(getIt<ProfileRepository>(), getIt<UserSessionService>()),
+  );
 }

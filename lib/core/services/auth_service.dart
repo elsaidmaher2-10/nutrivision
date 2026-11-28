@@ -32,7 +32,10 @@ class AuthService {
         message: 'خدمة المصادقة غير متصلة حالياً',
       );
     }
-    return _auth.createUserWithEmailAndPassword(email: email, password: password);
+    return _auth.createUserWithEmailAndPassword(
+      email: email,
+      password: password,
+    );
   }
 
   Future<void> sendPasswordResetEmail(String email) async {

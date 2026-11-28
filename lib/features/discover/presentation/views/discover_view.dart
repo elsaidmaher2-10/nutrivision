@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/widgets/nutri_bottom_nav.dart';
 import '../widgets/discover_app_bar.dart';
-import '../widgets/discover_bottom_nav.dart';
 import '../widgets/discover_search_bar.dart';
 import '../widgets/discover_filter_chips.dart';
 import '../widgets/healthy_alternatives_section.dart';
@@ -18,7 +18,7 @@ class DiscoverView extends StatefulWidget {
 
 class _DiscoverViewState extends State<DiscoverView> {
   int _selectedFilterIndex = 0;
-  final int _tab = 2; // "اكتشف" is index 2 (الرئيسية=0, سجل الطعام=1, اكتشف=2, حسابي=3)
+  final int _tab = 3; // "اكتشف" is index 3 (الرئيسية=0, وجباتي=1, الماسح=2, اكتشف=3, حسابي=4)
 
   final _filters = const [
     'الكل',
@@ -35,8 +35,10 @@ class _DiscoverViewState extends State<DiscoverView> {
       case 1:
         context.go(RouteNames.mealsLog);
       case 2:
-        break;
+        context.push(RouteNames.scanner);
       case 3:
+        break;
+      case 4:
         context.go(RouteNames.profile);
     }
   }
@@ -74,7 +76,7 @@ class _DiscoverViewState extends State<DiscoverView> {
           ],
         ),
       ),
-      bottomNavigationBar: DiscoverBottomNav(currentIndex: _tab, onTap: _onTab),
+      bottomNavigationBar: NutriBottomNav(currentIndex: _tab, onTap: _onTab),
     );
   }
 }

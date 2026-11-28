@@ -53,9 +53,25 @@ class _RingPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final c = Offset(size.width / 2, size.height / 2);
     final r = (size.width - strokeWidth) / 2;
-    canvas.drawCircle(c, r, Paint()..color = AppColors.surfaceContainer..style = PaintingStyle.stroke..strokeWidth = strokeWidth);
-    canvas.drawArc(Rect.fromCircle(center: c, radius: r), -math.pi / 2, 2 * math.pi * progress, false,
-      Paint()..color = AppColors.primary..style = PaintingStyle.stroke..strokeWidth = strokeWidth..strokeCap = StrokeCap.round);
+    canvas.drawCircle(
+      c,
+      r,
+      Paint()
+        ..color = AppColors.surfaceContainer
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = strokeWidth,
+    );
+    canvas.drawArc(
+      Rect.fromCircle(center: c, radius: r),
+      -math.pi / 2,
+      2 * math.pi * progress,
+      false,
+      Paint()
+        ..color = AppColors.primary
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = strokeWidth
+        ..strokeCap = StrokeCap.round,
+    );
   }
 
   @override
