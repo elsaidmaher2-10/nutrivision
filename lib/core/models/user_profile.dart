@@ -9,6 +9,9 @@ class UserProfile extends Equatable {
     this.weightKg,
     this.heightCm,
     this.dailyCalorieGoal = 2000,
+    this.gender = 0,
+    this.activityLevel = 1,
+    this.goal = 1,
     this.photoUrl,
   });
 
@@ -19,6 +22,9 @@ class UserProfile extends Equatable {
   final double? weightKg;
   final double? heightCm;
   final int dailyCalorieGoal;
+  final int gender;
+  final int activityLevel;
+  final int goal;
   final String? photoUrl;
 
   factory UserProfile.fromMap(String uid, Map<String, dynamic> map) =>
@@ -30,6 +36,9 @@ class UserProfile extends Equatable {
         weightKg: (map['weightKg'] as num?)?.toDouble(),
         heightCm: (map['heightCm'] as num?)?.toDouble(),
         dailyCalorieGoal: map['dailyCalorieGoal'] as int? ?? 2000,
+        gender: map['gender'] as int? ?? 0,
+        activityLevel: map['activityLevel'] as int? ?? 1,
+        goal: map['goal'] as int? ?? 1,
         photoUrl: map['photoUrl'] as String?,
       );
 
@@ -40,10 +49,25 @@ class UserProfile extends Equatable {
         'weightKg': weightKg,
         'heightCm': heightCm,
         'dailyCalorieGoal': dailyCalorieGoal,
+        'gender': gender,
+        'activityLevel': activityLevel,
+        'goal': goal,
         'photoUrl': photoUrl,
       };
 
   @override
   List<Object?> get props =>
-      [uid, name, email, age, weightKg, heightCm, dailyCalorieGoal, photoUrl];
+      [
+        uid,
+        name,
+        email,
+        age,
+        weightKg,
+        heightCm,
+        dailyCalorieGoal,
+        gender,
+        activityLevel,
+        goal,
+        photoUrl,
+      ];
 }

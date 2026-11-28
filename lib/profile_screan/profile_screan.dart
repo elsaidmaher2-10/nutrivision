@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../app/router/route_names.dart';
+import '../core/di/injection_container.dart';
 import '../core/widgets/nutri_bottom_nav.dart';
+import '../features/profile/presentation/cubit/profile_cubit.dart';
+import '../features/profile/presentation/cubit/profile_state.dart';
 
 const Color green = Color(0xFF087C54);
 const Color lightGreen = Color(0xFFE5F6EE);
@@ -16,9 +20,11 @@ class NutritionScreen extends StatefulWidget {
 
 class _NutritionScreenState extends State<NutritionScreen> {
   int gender = 0;
-  int age = 28;
-  double weight = 74;
-  double height = 175;
+  int? age;
+  double? weight;
+  double? height;
+  String name = '';
+  String email = '';
 
   int activity = 1;
   int goal = 1;
@@ -56,17 +62,23 @@ class _NutritionScreenState extends State<NutritionScreen> {
   ];
 
   double get bmr {
-    double result = (10 * weight) + (6.25 * height) - (5 * age);
+    final currentWeight = weight;
+    final currentHeight = height;
+    final currentAge = age;
+    if (currentWeight == null || currentHeight == null || currentAge == null) {
+      return 0;
+    }
+
+    double result =
+        (10 * currentWeight) + (6.25 * currentHeight) - (5 * currentAge);
 
     return gender == 0 ? result + 5 : result - 161;
   }
 
   double get dailyCalories {
-    double multiplier = [
-      1.2,
-      1.375,
-      1.55,
-    ][activity];
+    if (weight == null || height == null || age == null) return 0;
+
+    double multiplier = [1.2, 1.375, 1.55][activity];
 
     double calories = bmr * multiplier;
 
@@ -79,17 +91,17 @@ class _NutritionScreenState extends State<NutritionScreen> {
     return calories.clamp(1200, 5000);
   }
 
-  int get protein => (weight * (goal == 2 ? 2 : 1.8)).round();
+  int get protein =>
+      weight == null ? 0 : (weight! * (goal == 2 ? 2 : 1.8)).round();
 
-  int get fats => (dailyCalories * 0.25 / 9).round();
+  int get fats => dailyCalories == 0 ? 0 : (dailyCalories * 0.25 / 9).round();
 
-  int get carbs =>
-      ((dailyCalories - (protein * 4) - (fats * 9)) / 4).round();
+  int get carbs => dailyCalories == 0
+      ? 0
+      : ((dailyCalories - (protein * 4) - (fats * 9)) / 4).round();
 
   void editValue(String title, double current, Function(double) update) {
-    final controller = TextEditingController(
-      text: current.toStringAsFixed(0),
-    );
+    final controller = TextEditingController(text: current.toStringAsFixed(0));
 
     showDialog(
       context: context,
@@ -97,9 +109,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
         title: Text('تعديل $title'),
         content: TextField(
           controller: controller,
-          keyboardType: const TextInputType.numberWithOptions(
-            decimal: true,
-          ),
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
           decoration: InputDecoration(
             hintText: 'أدخل $title',
             border: const OutlineInputBorder(),
@@ -161,9 +171,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
           decoration: BoxDecoration(
             color: selected ? green : Colors.white,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: selected ? green : Colors.grey.shade200,
-            ),
+            border: Border.all(color: selected ? green : Colors.grey.shade200),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -188,20 +196,12 @@ class _NutritionScreenState extends State<NutritionScreen> {
     );
   }
 
-  Widget statCard(
-      String title,
-      String value,
-      String unit,
-      VoidCallback onTap,
-      ) {
+  Widget statCard(String title, String value, String unit, VoidCallback onTap) {
     return Expanded(
       child: GestureDetector(
         onTap: onTap,
         child: Container(
-          padding: const EdgeInsets.symmetric(
-            vertical: 13,
-            horizontal: 8,
-          ),
+          padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 8),
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(12),
@@ -211,10 +211,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
             children: [
               Text(
                 title,
-                style: const TextStyle(
-                  fontSize: 11,
-                  color: Colors.grey,
-                ),
+                style: const TextStyle(fontSize: 11, color: Colors.grey),
               ),
               const SizedBox(height: 8),
               Row(
@@ -231,10 +228,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
                   const SizedBox(width: 4),
                   Text(
                     unit,
-                    style: const TextStyle(
-                      fontSize: 10,
-                      color: Colors.grey,
-                    ),
+                    style: const TextStyle(fontSize: 10, color: Colors.grey),
                   ),
                 ],
               ),
@@ -251,13 +245,13 @@ class _NutritionScreenState extends State<NutritionScreen> {
   }
 
   Widget optionCard(
-      int index,
-      List<String> titles,
-      List<String> descriptions,
-      List<IconData> icons,
-      int selected,
-      Function(int) onSelect,
-      ) {
+    int index,
+    List<String> titles,
+    List<String> descriptions,
+    List<IconData> icons,
+    int selected,
+    Function(int) onSelect,
+  ) {
     bool isSelected = selected == index;
 
     return GestureDetector(
@@ -297,10 +291,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
                   const SizedBox(height: 4),
                   Text(
                     descriptions[index],
-                    style: const TextStyle(
-                      fontSize: 10,
-                      color: Colors.grey,
-                    ),
+                    style: const TextStyle(fontSize: 10, color: Colors.grey),
                   ),
                 ],
               ),
@@ -347,10 +338,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
             const SizedBox(height: 4),
             Text(
               title,
-              style: const TextStyle(
-                color: Colors.white70,
-                fontSize: 10,
-              ),
+              style: const TextStyle(color: Colors.white70, fontSize: 10),
             ),
           ],
         ),
@@ -376,10 +364,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
                   width: double.infinity,
                   color: const Color(0xFFE6E9D9),
                   child: Center(
-                    child: Text(
-                      emoji,
-                      style: const TextStyle(fontSize: 43),
-                    ),
+                    child: Text(emoji, style: const TextStyle(fontSize: 43)),
                   ),
                 ),
               ),
@@ -417,466 +402,511 @@ class _NutritionScreenState extends State<NutritionScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        backgroundColor: bg,
-        bottomNavigationBar: NutriBottomNav(
-          currentIndex: 4,
-          onTap: (i) {
-            switch (i) {
-              case 0:
-                context.go(RouteNames.home);
-              case 1:
-                context.go(RouteNames.mealsLog);
-              case 2:
-                context.push(RouteNames.scanner);
-              case 3:
-                context.go(RouteNames.discover);
-              case 4:
-                break;
-            }
-          },
-        ),
-        body: SafeArea(
-          child: Column(
-            children: [
-              // Header
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 13,
-                ),
-                color: Colors.white,
-                child: Row(
-                  children: [
-                    const Icon(Icons.eco, color: green, size: 23),
-                    const SizedBox(width: 8),
-                    const Text(
-                      'NutriVision',
-                      style: TextStyle(
-                        color: green,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 18,
-                      ),
-                    ),
-                    const Spacer(),
-                    const Text(
-                      'خطتك الصحية تبدأ هنا',
-                      style: TextStyle(
-                        color: Colors.grey,
-                        fontSize: 10,
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    const Icon(Icons.arrow_forward_ios, size: 13),
-                  ],
-                ),
+    return BlocProvider(
+      create: (_) => getIt<ProfileCubit>()..loadProfile(),
+      child: BlocConsumer<ProfileCubit, ProfileState>(
+        listener: (context, state) {
+          if (state is ProfileLoaded) {
+            setState(() {
+              name = state.profile.name;
+              email = state.profile.email;
+              age = state.profile.age;
+              weight = state.profile.weightKg;
+              height = state.profile.heightCm;
+              gender = state.profile.gender;
+              activity = state.profile.activityLevel
+                  .clamp(0, activities.length - 1)
+                  .toInt();
+              goal = state.profile.goal.clamp(0, goals.length - 1).toInt();
+            });
+          } else if (state is ProfileUpdateSuccess) {
+            setState(() => saved = true);
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(state.message), backgroundColor: green),
+            );
+            context.read<ProfileCubit>().loadProfile();
+          } else if (state is ProfileFailure) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(state.message),
+                backgroundColor: Colors.red,
               ),
-
-              Expanded(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.all(13),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // Welcome
-                      Container(
-                        padding: const EdgeInsets.all(13),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(12),
+            );
+          }
+        },
+        builder: (context, profileState) => Directionality(
+          textDirection: TextDirection.rtl,
+          child: Scaffold(
+            backgroundColor: bg,
+            bottomNavigationBar: NutriBottomNav(
+              currentIndex: 4,
+              onTap: (i) {
+                switch (i) {
+                  case 0:
+                    context.go(RouteNames.home);
+                  case 1:
+                    context.go(RouteNames.mealsLog);
+                  case 2:
+                    context.push(RouteNames.scanner);
+                  case 3:
+                    context.go(RouteNames.discover);
+                  case 4:
+                    break;
+                }
+              },
+            ),
+            body: SafeArea(
+              child: Column(
+                children: [
+                  // Header
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 13,
+                    ),
+                    color: Colors.white,
+                    child: Row(
+                      children: [
+                        const Icon(Icons.eco, color: green, size: 23),
+                        const SizedBox(width: 8),
+                        const Text(
+                          'NutriVision',
+                          style: TextStyle(
+                            color: green,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 18,
+                          ),
                         ),
-                        child: Row(
-                          children: [
-                            const Icon(
-                              Icons.auto_awesome,
-                              color: green,
+                        const Spacer(),
+                        const Text(
+                          'خطتك الصحية تبدأ هنا',
+                          style: TextStyle(color: Colors.grey, fontSize: 10),
+                        ),
+                        const SizedBox(width: 8),
+                        const Icon(Icons.arrow_forward_ios, size: 13),
+                      ],
+                    ),
+                  ),
+
+                  Expanded(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.all(13),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // Welcome
+                          Container(
+                            padding: const EdgeInsets.all(13),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(12),
                             ),
-                            const SizedBox(width: 10),
-                            const Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    'أهلاً بك! لنحقق هدفك معاً',
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 12,
-                                    ),
+                            child: Row(
+                              children: [
+                                const Icon(Icons.auto_awesome, color: green),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        name.isEmpty
+                                            ? 'بيانات ملفك الشخصي'
+                                            : 'أهلاً، $name',
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 12,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        email.isEmpty
+                                            ? 'خصص خطتك الغذائية حسب جسمك ونشاطك'
+                                            : email,
+                                        style: const TextStyle(
+                                          color: Colors.grey,
+                                          fontSize: 10,
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                  SizedBox(height: 4),
-                                  Text(
-                                    'خصص خطتك الغذائية حسب جسمك ونشاطك',
-                                    style: TextStyle(
-                                      color: Colors.grey,
-                                      fontSize: 10,
-                                    ),
-                                  ),
-                                ],
+                                ),
+                                const Icon(Icons.check_circle, color: green),
+                              ],
+                            ),
+                          ),
+
+                          const SizedBox(height: 12),
+
+                          // Progress
+                          Row(
+                            children: [
+                              const Text(
+                                'التقدم في إعداد خطتك',
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.bold,
+                                ),
                               ),
-                            ),
-                            const Icon(
-                              Icons.check_circle,
-                              color: green,
-                            ),
-                          ],
-                        ),
-                      ),
-
-                      const SizedBox(height: 12),
-
-                      // Progress
-                      Row(
-                        children: [
-                          const Text(
-                            'التقدم في إعداد خطتك',
-                            style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          const Spacer(),
-                          Text(
-                            '75%',
-                            style: TextStyle(
-                              color: green,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 7),
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(20),
-                        child: const LinearProgressIndicator(
-                          value: 0.75,
-                          minHeight: 7,
-                          backgroundColor: Color(0xFFDCE9DF),
-                          color: green,
-                        ),
-                      ),
-
-                      // Personal information
-                      sectionTitle(
-                        'البيانات الشخصية',
-                        Icons.person_outline,
-                      ),
-
-                      const Text(
-                        'الجنس',
-                        style: TextStyle(
-                          fontSize: 11,
-                          color: Colors.grey,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-
-                      Row(
-                        children: [
-                          genderButton('ذكر', 0, Icons.male),
-                          const SizedBox(width: 10),
-                          genderButton('أنثى', 1, Icons.female),
-                        ],
-                      ),
-
-                      const SizedBox(height: 12),
-
-                      Row(
-                        children: [
-                          statCard(
-                            'الوزن الحالي',
-                            weight.toStringAsFixed(0),
-                            'كجم',
-                                () => editValue('الوزن', weight, (v) {
-                              setState(() {
-                                weight = v;
-                                saved = false;
-                              });
-                            }),
-                          ),
-                          const SizedBox(width: 8),
-                          statCard(
-                            'العمر',
-                            age.toString(),
-                            'سنة',
-                                () => editValue('العمر', age.toDouble(), (v) {
-                              setState(() {
-                                age = v.round();
-                                saved = false;
-                              });
-                            }),
-                          ),
-                          const SizedBox(width: 8),
-                          statCard(
-                            'الطول',
-                            height.toStringAsFixed(0),
-                            'سم',
-                                () => editValue('الطول', height, (v) {
-                              setState(() {
-                                height = v;
-                                saved = false;
-                              });
-                            }),
-                          ),
-                        ],
-                      ),
-
-                      // Activity
-                      sectionTitle(
-                        'ما هو مستوى نشاطك اليومي؟',
-                        Icons.directions_run,
-                      ),
-
-                      ...List.generate(
-                        activities.length,
-                            (index) => optionCard(
-                          index,
-                          activities,
-                          activityDescriptions,
-                          activityIcons,
-                          activity,
-                              (value) => setState(() {
-                            activity = value;
-                            saved = false;
-                          }),
-                        ),
-                      ),
-
-                      // Goal
-                      sectionTitle(
-                        'ما هو هدفك الغذائي؟',
-                        Icons.flag_outlined,
-                      ),
-
-                      ...List.generate(
-                        goals.length,
-                            (index) => optionCard(
-                          index,
-                          goals,
-                          [
-                            'تقليل السعرات الحرارية لإنقاص الوزن',
-                            'الحفاظ على وزنك وصحتك الحالية',
-                            'زيادة السعرات لدعم بناء العضلات',
-                          ],
-                          goalIcons,
-                          goal,
-                              (value) => setState(() {
-                            goal = value;
-                            saved = false;
-                          }),
-                        ),
-                      ),
-
-                      // Calories result
-                      const SizedBox(height: 12),
-
-                      Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [
-                              Color(0xFF087C54),
-                              Color(0xFF075D45),
+                              const Spacer(),
+                              Text(
+                                '75%',
+                                style: TextStyle(
+                                  color: green,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
                             ],
                           ),
-                          borderRadius: BorderRadius.circular(13),
-                        ),
-                        child: Column(
-                          children: [
-                            Row(
-                              children: [
-                                const Icon(
-                                  Icons.auto_awesome,
-                                  color: Colors.white,
-                                  size: 18,
+                          const SizedBox(height: 7),
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(20),
+                            child: const LinearProgressIndicator(
+                              value: 0.75,
+                              minHeight: 7,
+                              backgroundColor: Color(0xFFDCE9DF),
+                              color: green,
+                            ),
+                          ),
+
+                          // Personal information
+                          sectionTitle(
+                            'البيانات الشخصية',
+                            Icons.person_outline,
+                          ),
+
+                          const Text(
+                            'الجنس',
+                            style: TextStyle(fontSize: 11, color: Colors.grey),
+                          ),
+                          const SizedBox(height: 8),
+
+                          Row(
+                            children: [
+                              genderButton('ذكر', 0, Icons.male),
+                              const SizedBox(width: 10),
+                              genderButton('أنثى', 1, Icons.female),
+                            ],
+                          ),
+
+                          const SizedBox(height: 12),
+
+                          Row(
+                            children: [
+                              statCard(
+                                'الوزن الحالي',
+                                weight?.toStringAsFixed(0) ?? '—',
+                                'كجم',
+                                () => editValue('الوزن', weight ?? 0, (v) {
+                                  setState(() {
+                                    weight = v;
+                                    saved = false;
+                                  });
+                                }),
+                              ),
+                              const SizedBox(width: 8),
+                              statCard(
+                                'العمر',
+                                age?.toString() ?? '—',
+                                'سنة',
+                                () => editValue(
+                                  'العمر',
+                                  (age ?? 0).toDouble(),
+                                  (v) {
+                                    setState(() {
+                                      age = v.round();
+                                      saved = false;
+                                    });
+                                  },
                                 ),
-                                const SizedBox(width: 7),
-                                const Expanded(
-                                  child: Text(
-                                    'احتياجك اليومي من السعرات',
-                                    style: TextStyle(
+                              ),
+                              const SizedBox(width: 8),
+                              statCard(
+                                'الطول',
+                                height?.toStringAsFixed(0) ?? '—',
+                                'سم',
+                                () => editValue('الطول', height ?? 0, (v) {
+                                  setState(() {
+                                    height = v;
+                                    saved = false;
+                                  });
+                                }),
+                              ),
+                            ],
+                          ),
+
+                          // Activity
+                          sectionTitle(
+                            'ما هو مستوى نشاطك اليومي؟',
+                            Icons.directions_run,
+                          ),
+
+                          ...List.generate(
+                            activities.length,
+                            (index) => optionCard(
+                              index,
+                              activities,
+                              activityDescriptions,
+                              activityIcons,
+                              activity,
+                              (value) => setState(() {
+                                activity = value;
+                                saved = false;
+                              }),
+                            ),
+                          ),
+
+                          // Goal
+                          sectionTitle(
+                            'ما هو هدفك الغذائي؟',
+                            Icons.flag_outlined,
+                          ),
+
+                          ...List.generate(
+                            goals.length,
+                            (index) => optionCard(
+                              index,
+                              goals,
+                              [
+                                'تقليل السعرات الحرارية لإنقاص الوزن',
+                                'الحفاظ على وزنك وصحتك الحالية',
+                                'زيادة السعرات لدعم بناء العضلات',
+                              ],
+                              goalIcons,
+                              goal,
+                              (value) => setState(() {
+                                goal = value;
+                                saved = false;
+                              }),
+                            ),
+                          ),
+
+                          // Calories result
+                          const SizedBox(height: 12),
+
+                          Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.all(16),
+                            decoration: BoxDecoration(
+                              gradient: const LinearGradient(
+                                colors: [Color(0xFF087C54), Color(0xFF075D45)],
+                              ),
+                              borderRadius: BorderRadius.circular(13),
+                            ),
+                            child: Column(
+                              children: [
+                                Row(
+                                  children: [
+                                    const Icon(
+                                      Icons.auto_awesome,
                                       color: Colors.white,
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.bold,
+                                      size: 18,
                                     ),
+                                    const SizedBox(width: 7),
+                                    const Expanded(
+                                      child: Text(
+                                        'احتياجك اليومي من السعرات',
+                                        style: TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    ),
+                                    Icon(
+                                      Icons.local_fire_department,
+                                      color: Colors.orange.shade200,
+                                    ),
+                                  ],
+                                ),
+
+                                const SizedBox(height: 17),
+
+                                Text(
+                                  dailyCalories == 0
+                                      ? '—'
+                                      : dailyCalories.round().toString(),
+                                  style: const TextStyle(
+                                    fontSize: 35,
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold,
                                   ),
                                 ),
-                                Icon(
-                                  Icons.local_fire_department,
-                                  color: Colors.orange.shade200,
+
+                                const Text(
+                                  'سعرة حرارية / يومياً',
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    color: Colors.white70,
+                                  ),
+                                ),
+
+                                const SizedBox(height: 15),
+
+                                // Macros progress
+                                if (dailyCalories > 0)
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        flex: protein,
+                                        child: Container(
+                                          height: 7,
+                                          decoration: const BoxDecoration(
+                                            color: Color(0xFFFFD166),
+                                            borderRadius:
+                                                BorderRadius.horizontal(
+                                                  right: Radius.circular(10),
+                                                ),
+                                          ),
+                                        ),
+                                      ),
+                                      Expanded(
+                                        flex: fats,
+                                        child: Container(
+                                          height: 7,
+                                          color: const Color(0xFF81C7E8),
+                                        ),
+                                      ),
+                                      Expanded(
+                                        flex: carbs,
+                                        child: Container(
+                                          height: 7,
+                                          decoration: const BoxDecoration(
+                                            color: Color(0xFFB5E5C5),
+                                            borderRadius:
+                                                BorderRadius.horizontal(
+                                                  left: Radius.circular(10),
+                                                ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  )
+                                else
+                                  const Text(
+                                    'أدخل الوزن والطول والعمر لحساب احتياجك',
+                                    style: TextStyle(
+                                      color: Colors.white70,
+                                      fontSize: 11,
+                                    ),
+                                  ),
+
+                                const SizedBox(height: 15),
+
+                                Row(
+                                  children: [
+                                    macroCard(
+                                      'بروتين',
+                                      protein,
+                                      'جم',
+                                      Icons.egg_alt,
+                                    ),
+                                    macroCard(
+                                      'دهون',
+                                      fats,
+                                      'جم',
+                                      Icons.water_drop,
+                                    ),
+                                    macroCard(
+                                      'كربوهيدرات',
+                                      carbs,
+                                      'جم',
+                                      Icons.grain,
+                                    ),
+                                  ],
                                 ),
                               ],
                             ),
+                          ),
 
-                            const SizedBox(height: 17),
+                          // Food recommendations
+                          sectionTitle(
+                            'وجبات مقترحة لك',
+                            Icons.restaurant_menu,
+                          ),
 
-                            Text(
-                              dailyCalories.round().toString(),
-                              style: const TextStyle(
-                                fontSize: 35,
+                          Row(
+                            children: [
+                              foodCard('وجبة صحية', '🥗', 'سلطة ودجاج مشوي'),
+                              foodCard('وجبة متوازنة', '🍲', 'أرز وخضروات'),
+                            ],
+                          ),
+
+                          const SizedBox(height: 18),
+
+                          // Save button
+                          SizedBox(
+                            width: double.infinity,
+                            height: 49,
+                            child: ElevatedButton.icon(
+                              onPressed:
+                                  profileState is ProfileUpdating ||
+                                      weight == null ||
+                                      height == null ||
+                                      age == null
+                                  ? null
+                                  : () => context
+                                        .read<ProfileCubit>()
+                                        .saveProfile(
+                                          weight: weight!,
+                                          height: height!,
+                                          age: age!,
+                                          gender: gender,
+                                          activityLevel: activity,
+                                          goal: goal,
+                                          dailyCalorieGoal: dailyCalories
+                                              .round(),
+                                        ),
+                              icon: Icon(
+                                profileState is ProfileUpdating
+                                    ? Icons.hourglass_top
+                                    : saved
+                                    ? Icons.check_circle
+                                    : Icons.save,
                                 color: Colors.white,
-                                fontWeight: FontWeight.bold,
+                              ),
+                              label: Text(
+                                profileState is ProfileUpdating
+                                    ? 'جارٍ حفظ بياناتك...'
+                                    : saved
+                                    ? 'تم حفظ خطتك الغذائية'
+                                    : 'حفظ ومتابعة الخطة الغذائية',
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 13,
+                                ),
+                              ),
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: green,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(11),
+                                ),
                               ),
                             ),
+                          ),
 
-                            const Text(
-                              'سعرة حرارية / يومياً',
+                          const SizedBox(height: 12),
+
+                          const Center(
+                            child: Text(
+                              'صحتك تبدأ بخطوة صغيرة كل يوم 💚',
                               style: TextStyle(
-                                fontSize: 11,
-                                color: Colors.white70,
+                                color: Colors.grey,
+                                fontSize: 10,
                               ),
                             ),
-
-                            const SizedBox(height: 15),
-
-                            // Macros progress
-                            Row(
-                              children: [
-                                Expanded(
-                                  flex: protein,
-                                  child: Container(
-                                    height: 7,
-                                    decoration: const BoxDecoration(
-                                      color: Color(0xFFFFD166),
-                                      borderRadius: BorderRadius.horizontal(
-                                        right: Radius.circular(10),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                Expanded(
-                                  flex: fats,
-                                  child: Container(
-                                    height: 7,
-                                    color: const Color(0xFF81C7E8),
-                                  ),
-                                ),
-                                Expanded(
-                                  flex: carbs,
-                                  child: Container(
-                                    height: 7,
-                                    decoration: const BoxDecoration(
-                                      color: Color(0xFFB5E5C5),
-                                      borderRadius: BorderRadius.horizontal(
-                                        left: Radius.circular(10),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-
-                            const SizedBox(height: 15),
-
-                            Row(
-                              children: [
-                                macroCard(
-                                  'بروتين',
-                                  protein,
-                                  'جم',
-                                  Icons.egg_alt,
-                                ),
-                                macroCard(
-                                  'دهون',
-                                  fats,
-                                  'جم',
-                                  Icons.water_drop,
-                                ),
-                                macroCard(
-                                  'كربوهيدرات',
-                                  carbs,
-                                  'جم',
-                                  Icons.grain,
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-
-                      // Food recommendations
-                      sectionTitle(
-                        'وجبات مقترحة لك',
-                        Icons.restaurant_menu,
-                      ),
-
-                      Row(
-                        children: [
-                          foodCard(
-                            'وجبة صحية',
-                            '🥗',
-                            'سلطة ودجاج مشوي',
                           ),
-                          foodCard(
-                            'وجبة متوازنة',
-                            '🍲',
-                            'أرز وخضروات',
-                          ),
+
+                          const SizedBox(height: 15),
                         ],
                       ),
-
-                      const SizedBox(height: 18),
-
-                      // Save button
-                      SizedBox(
-                        width: double.infinity,
-                        height: 49,
-                        child: ElevatedButton.icon(
-                          onPressed: () {
-                            setState(() {
-                              saved = true;
-                            });
-
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('تم حفظ خطتك الغذائية بنجاح'),
-                                backgroundColor: green,
-                              ),
-                            );
-                          },
-                          icon: Icon(
-                            saved ? Icons.check_circle : Icons.save,
-                            color: Colors.white,
-                          ),
-                          label: Text(
-                            saved
-                                ? 'تم حفظ خطتك الغذائية'
-                                : 'حفظ ومتابعة الخطة الغذائية',
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 13,
-                            ),
-                          ),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: green,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(11),
-                            ),
-                          ),
-                        ),
-                      ),
-
-                      const SizedBox(height: 12),
-
-                      const Center(
-                        child: Text(
-                          'صحتك تبدأ بخطوة صغيرة كل يوم 💚',
-                          style: TextStyle(
-                            color: Colors.grey,
-                            fontSize: 10,
-                          ),
-                        ),
-                      ),
-
-                      const SizedBox(height: 15),
-                    ],
+                    ),
                   ),
-                ),
+                ],
               ),
-            ],
+            ),
           ),
         ),
       ),

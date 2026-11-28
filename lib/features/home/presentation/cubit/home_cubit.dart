@@ -22,6 +22,17 @@ class HomeCubit extends Cubit<HomeState> {
     );
   }
 
+  Future<String?> deleteMeal(MealEntry meal) async {
+    final result = await _repo.deleteMeal(meal.id, meal.userId);
+    return result.fold((failure) => failure.message, (_) {
+      final current = state;
+      if (current is HomeLoaded) {
+        _emitData(current.meals.where((item) => item.id != meal.id).toList());
+      }
+      return null;
+    });
+  }
+
   void _emitData(List<MealEntry> meals) {
     int totalCal = 0;
     double p = 0, c = 0, f = 0;
@@ -31,13 +42,15 @@ class HomeCubit extends Cubit<HomeState> {
       c += m.carbsG;
       f += m.fatG;
     }
-    emit(HomeLoaded(
-      meals: meals,
-      consumedCalories: totalCal,
-      targetCalories: 2000,
-      proteinG: p,
-      carbsG: c,
-      fatG: f,
-    ));
+    emit(
+      HomeLoaded(
+        meals: meals,
+        consumedCalories: totalCal,
+        targetCalories: 2000,
+        proteinG: p,
+        carbsG: c,
+        fatG: f,
+      ),
+    );
   }
 }

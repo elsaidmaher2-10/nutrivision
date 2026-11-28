@@ -7,8 +7,9 @@ import '../../../../../core/di/injection_container.dart';
 import '../../../../../core/widgets/nutri_bottom_nav.dart';
 import '../cubit/home_cubit.dart';
 import '../cubit/home_state.dart';
-import '../widgets/home_app_bar.dart';
 import '../widgets/home_content.dart';
+import '../../../profile/presentation/cubit/profile_cubit.dart';
+import '../../../profile/presentation/cubit/profile_state.dart';
 
 class HomeView extends StatefulWidget {
   const HomeView({super.key});
@@ -34,14 +35,32 @@ class _HomeViewState extends State<HomeView> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => getIt<HomeCubit>()..loadTodayMeals(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => getIt<HomeCubit>()..loadTodayMeals()),
+        BlocProvider(create: (_) => getIt<ProfileCubit>()..loadProfile()),
+      ],
       child: Scaffold(
         backgroundColor: AppColors.background,
-        appBar: const HomeAppBar(),
         body: SafeArea(
-          child: BlocBuilder<HomeCubit, HomeState>(
-            builder: (_, state) => HomeContent(state: state),
+          child: BlocListener<ProfileCubit, ProfileState>(
+            listener: (context, state) {
+              if (state is ProfileFailure) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(state.message)),
+                );
+              }
+            },
+            child: BlocBuilder<HomeCubit, HomeState>(
+              builder: (_, state) => BlocBuilder<ProfileCubit, ProfileState>(
+                builder: (_, profileState) => HomeContent(
+                  state: state,
+                  userProfile: profileState is ProfileLoaded
+                      ? profileState.profile
+                      : null,
+                ),
+              ),
+            ),
           ),
         ),
         bottomNavigationBar: NutriBottomNav(currentIndex: 0, onTap: _onTab),
