@@ -152,6 +152,7 @@ class HomeContent extends StatelessWidget {
     final targetCalories =
         userProfile?.dailyCalorieGoal ?? loaded?.targetCalories ?? 2000;
     final storedName = userProfile?.name.trim();
+    final photoUrl = userProfile?.photoUrl?.trim();
     final userName = storedName == null || storedName.isEmpty
         ? 'مستخدم'
         : storedName;
@@ -193,10 +194,18 @@ class HomeContent extends StatelessWidget {
             InkWell(
               borderRadius: BorderRadius.circular(20),
               onTap: () => context.go(RouteNames.profile),
-              child: const CircleAvatar(
+              child: CircleAvatar(
                 radius: 19,
                 backgroundColor: _softGreen,
-                child: Icon(Icons.person_outline, color: AppColors.primary),
+                backgroundImage: photoUrl == null || photoUrl.isEmpty
+                    ? null
+                    : NetworkImage(photoUrl),
+                child: photoUrl == null || photoUrl.isEmpty
+                    ? const Icon(
+                        Icons.person_outline,
+                        color: AppColors.primary,
+                      )
+                    : null,
               ),
             ),
           ],
