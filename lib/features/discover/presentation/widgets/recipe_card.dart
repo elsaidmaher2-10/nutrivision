@@ -161,7 +161,9 @@ class _RecipeImageHeader extends StatelessWidget {
                   children: [
                     Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 10, vertical: 3),
+                        horizontal: 10,
+                        vertical: 3,
+                      ),
                       decoration: BoxDecoration(
                         color: categoryColor,
                         borderRadius: BorderRadius.circular(9999),
@@ -194,8 +196,10 @@ class _RecipeImageHeader extends StatelessWidget {
 
                 // Rating badge (RTL end = LEFT)
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
                   decoration: BoxDecoration(
                     color: Colors.black.withValues(alpha: 0.35),
                     borderRadius: BorderRadius.circular(8),
@@ -263,7 +267,9 @@ class _StatsBar extends StatelessWidget {
           const _VertDivider(),
           _StatItem(
             icon: Icons.fitness_center_rounded,
-            label: '$proteinGrams' 'ج بروتين',
+            label:
+                '$proteinGrams'
+                'ج بروتين',
           ),
         ],
       ),
@@ -302,11 +308,8 @@ class _StatItem extends StatelessWidget {
 class _VertDivider extends StatelessWidget {
   const _VertDivider();
   @override
-  Widget build(BuildContext context) => Container(
-        width: 1,
-        height: 16,
-        color: AppColors.outlineVariant,
-      );
+  Widget build(BuildContext context) =>
+      Container(width: 1, height: 16, color: AppColors.outlineVariant);
 }
 
 class _IngredientsPanel extends StatelessWidget {
@@ -388,11 +391,7 @@ class _CtaButton extends StatelessWidget {
             ),
             const SizedBox(width: 8),
             // Always point left (←)
-            const Icon(
-              Icons.west_rounded,
-              size: 16,
-              color: Colors.white,
-            ),
+            const Icon(Icons.west_rounded, size: 16, color: Colors.white),
           ],
         ),
       ),
