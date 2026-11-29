@@ -164,6 +164,8 @@ class MealAnalysis {
 abstract final class MealAnalysisSamples {
   static MealAnalysis koshary({String? name}) => MealAnalysis(
     name: name ?? 'طبق كشري مصري متوسط',
+    imageUrl:
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnBwrZVPjkbPbGeFAuZw8j9EatqwLGAF5lPBmqPa7apQ&s=1080",
     description: 'مع صلصة الطماطم الحارة ودقوس والثوم المقرمش',
     category: 'غداء',
     tag: 'طاقة عالية',
@@ -373,15 +375,15 @@ class _MealImage extends StatelessWidget {
     return ClipRRect(
       borderRadius: BorderRadius.circular(16),
       child: SizedBox(
-        width: 110,
-        height: 110,
-        child: url == null
-            ? placeholder
-            : Image.network(
+        width: 500,
+        height: 200,
+        child: url != null
+            ? Image.network(
                 url!,
                 fit: BoxFit.cover,
-                errorBuilder: (_, _, _) => placeholder,
-              ),
+                errorBuilder: (_, __, ___) => placeholder,
+              )
+            : placeholder,
       ),
     );
   }
