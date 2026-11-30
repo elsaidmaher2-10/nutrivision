@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../../domain/models/onboarding_page_data.dart';
 
 class OnboardingViewModel extends ChangeNotifier {
@@ -40,6 +41,15 @@ class OnboardingViewModel extends ChangeNotifier {
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,
       );
+    }
+  }
+
+  Future<bool> completeOnboarding() async {
+    try {
+      final preferences = await SharedPreferences.getInstance();
+      return await preferences.setBool('onboarding_completed', true);
+    } catch (_) {
+      return false;
     }
   }
 }

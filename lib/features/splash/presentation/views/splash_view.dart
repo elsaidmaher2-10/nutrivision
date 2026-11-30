@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../../../app/router/route_names.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../widgets/splash_logo_section.dart';
 import '../widgets/splash_background_decor.dart';
@@ -41,26 +42,30 @@ class _SplashViewState extends State<SplashView>
 
     if (!mounted) return;
 
+    var onboardingCompleted = false;
     try {
       final prefs = await SharedPreferences.getInstance();
+      onboardingCompleted = prefs.getBool('onboarding_completed') ?? false;
+    } catch (_) {
+      onboardingCompleted = false;
+    }
 
-      final onboardingCompleted =
-          prefs.getBool('onboarding_completed') ?? false;
-
+    try {
       final user = await FirebaseAuth.instance.authStateChanges().first;
-
       if (!mounted) return;
 
       if (user != null) {
-        context.go('/home');
+        context.go(RouteNames.home);
       } else if (onboardingCompleted) {
-        context.go('/welcome');
+        context.go(RouteNames.welcome);
       } else {
-        context.go('/welcome');
+        context.go(RouteNames.onboarding);
       }
-    } catch (e) {
+    } catch (_) {
       if (mounted) {
-        context.go('/welcome');
+        context.go(
+          onboardingCompleted ? RouteNames.welcome : RouteNames.onboarding,
+        );
       }
     }
   }

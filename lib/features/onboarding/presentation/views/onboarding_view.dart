@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../../app/router/route_names.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../viewmodels/onboarding_viewmodel.dart';
 import '../widgets/onboarding_indicator.dart';
@@ -15,6 +16,7 @@ class OnboardingView extends StatefulWidget {
 
 class _OnboardingViewState extends State<OnboardingView> {
   final _vm = OnboardingViewModel();
+  var _isCompleting = false;
 
   @override
   void initState() {
@@ -26,6 +28,21 @@ class _OnboardingViewState extends State<OnboardingView> {
   void dispose() {
     _vm.dispose();
     super.dispose();
+  }
+
+  Future<void> _completeOnboarding() async {
+    if (_isCompleting) return;
+    setState(() => _isCompleting = true);
+    final completed = await _vm.completeOnboarding();
+    if (!mounted) return;
+    if (completed) {
+      context.go(RouteNames.welcome);
+      return;
+    }
+    setState(() => _isCompleting = false);
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('تعذر حفظ الإعدادات. حاول مرة أخرى.')),
+    );
   }
 
   @override
@@ -46,14 +63,14 @@ class _OnboardingViewState extends State<OnboardingView> {
             OnboardingIndicator(currentPage: _vm.currentPage, totalPages: _vm.pages.length),
             OnboardingNavigation(
               isLastPage: _vm.isLastPage,
-              onNext: () {
+              onNext: _isCompleting ? () {} : () {
                 if (_vm.isLastPage) {
-                  context.go('/welcome');
+                  _completeOnboarding();
                 } else {
                   _vm.nextPage();
                 }
               },
-              onSkip: () => context.go('/welcome'),
+              onSkip: _isCompleting ? () {} : _completeOnboarding,
             ),
           ],
         ),

@@ -25,8 +25,8 @@ class SplashViewModel extends ChangeNotifier {
   }
 
   String getNextRoute() {
-    if (!_onboardingCompleted) return RouteNames.welcome;
-    if (!_isAuthenticated) return RouteNames.welcome;
-    return RouteNames.home;
+    if (_isAuthenticated) return RouteNames.home;
+    if (_onboardingCompleted) return RouteNames.welcome;
+    return RouteNames.onboarding;
   }
 }
