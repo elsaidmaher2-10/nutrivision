@@ -25,7 +25,8 @@ dependencies:
   equatable: ^2.0.5
   dartz: ^0.10.1
   googleai_dart: 14.0.0
-
+  image_picker: ^1.2.4
+  camera: ^0.12.2
 dev_dependencies:
   flutter_test:
     sdk: flutter

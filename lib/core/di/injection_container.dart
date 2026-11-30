@@ -23,6 +23,7 @@ import '../../features/ai_assistant/data/tools/assistant_tools.dart';
 import '../../features/ai_assistant/data/repositories/ai_assistant_repository_impl.dart';
 import '../../features/ai_assistant/domain/repositories/ai_assistant_repository.dart';
 import '../../features/ai_assistant/presentation/cubit/ai_assistant_cubit.dart';
+import '../../features/scanner/data/services/meal_image_analyzer.dart';
 
 final GetIt getIt = GetIt.instance;
 
@@ -87,4 +88,5 @@ Future<void> setupLocator() async {
   getIt.registerFactory<AiAssistantCubit>(
     () => AiAssistantCubit(getIt<AiAssistantRepository>()),
   );
+  getIt.registerLazySingleton<MealImageAnalyzer>(() => MealImageAnalyzer());
 }

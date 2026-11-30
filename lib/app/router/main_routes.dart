@@ -19,9 +19,15 @@ List<RouteBase> get mainRoutes => [
   ),
   GoRoute(
     path: RouteNames.mealDetails,
-    builder: (context, state) => MealAnalysisDetailsView(
-      mealName: state.extra as String? ?? 'طبق كشري مصري',
-    ),
+    builder: (context, state) {
+      final extra = state.extra;
+      if (extra is List<int>) {
+        return MealAnalysisDetailsView(initialImageBytes: extra);
+      }
+      return MealAnalysisDetailsView(
+        mealName: extra as String? ?? 'طبق كشري مصري',
+      );
+    },
   ),
   GoRoute(
     path: RouteNames.mealsLog,

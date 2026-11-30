@@ -1,8 +1,22 @@
+import 'dart:async';
+
+import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import '../widgets/scanner_top_bar.dart';
-import '../widgets/scanner_frame_overlay.dart';
+import 'package:image_picker/image_picker.dart';
+
+import '../../../../app/router/route_names.dart';
+import '../../../../core/constants/app_colors.dart';
 import '../widgets/scanner_controls.dart';
+import '../widgets/scanner_frame_overlay.dart';
+import '../widgets/scanner_top_bar.dart';
+
+part 'parts/scanner_builders.dart';
+part 'parts/scanner_camera_error.dart';
+part 'parts/scanner_camera_lifecycle.dart';
+part 'parts/scanner_capture.dart';
+part 'parts/scanner_error_overlay.dart';
+part 'parts/scanner_state_base.dart';
 
 class MealScannerView extends StatefulWidget {
   const MealScannerView({super.key});
@@ -11,53 +25,39 @@ class MealScannerView extends StatefulWidget {
   State<MealScannerView> createState() => _MealScannerViewState();
 }
 
-class _MealScannerViewState extends State<MealScannerView> with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  bool _flash = false;
-  bool _analyzing = false;
-
+class _MealScannerViewState extends _MealScannerViewStateBase
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this, duration: const Duration(seconds: 2))..repeat(reverse: true);
+    WidgetsBinding.instance.addObserver(this);
+    _scanController = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 2),
+    )..repeat(reverse: true);
+    _startCamera();
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    WidgetsBinding.instance.removeObserver(this);
+    _scanController.dispose();
+    _camera?.dispose();
     super.dispose();
   }
 
-  void _capture() {
-    setState(() => _analyzing = true);
-    Future.delayed(const Duration(milliseconds: 1200), () {
-      if (mounted) {
-        setState(() => _analyzing = false);
-        context.push('/meal-details', extra: 'طبق كشري مصري متوسط');
-      }
-    });
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final camera = _camera;
+    if (camera == null || !camera.value.isInitialized) return;
+    if (state == AppLifecycleState.inactive) {
+      _camera = null;
+      camera.dispose();
+    } else if (state == AppLifecycleState.resumed) {
+      _startCamera();
+    }
   }
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.black,
-      body: SafeArea(
-        child: Column(
-          children: [
-            ScannerTopBar(flashOn: _flash, onToggleFlash: () => setState(() => _flash = !_flash), onClose: () => context.pop()),
-            Expanded(
-              child: Center(
-                child: AnimatedBuilder(
-                  animation: _controller,
-                  builder: (context, child) => ScannerFrameOverlay(scanProgress: _controller.value),
-                ),
-              ),
-            ),
-            ScannerControls(onCapture: _capture, isAnalyzing: _analyzing),
-          ],
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => _buildScanner(context);
 }

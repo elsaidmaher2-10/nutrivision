@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/constants/app_colors.dart';
 
-/// Figma: "Recipe Card 1 / 2" — AI-generated recipe card
-/// Supports expanded (ingredients visible) and collapsed (just stats + CTA) states.
 class RecipeCard extends StatelessWidget {
   const RecipeCard({
     required this.imagePath,
@@ -50,7 +48,6 @@ class RecipeCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // ── Food photo with gradient overlay
           _RecipeImageHeader(
             imagePath: imagePath,
             rating: rating,
@@ -59,20 +56,17 @@ class RecipeCard extends StatelessWidget {
             name: name,
           ),
 
-          // ── Card body
           Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                // Stats bar
                 _StatsBar(
                   durationMinutes: durationMinutes,
                   calories: calories,
                   proteinGrams: proteinGrams,
                 ),
 
-                // Ingredients (only in expanded state)
                 if (isExpanded) ...[
                   const SizedBox(height: 16),
                   _IngredientsPanel(ingredients: ingredients),
@@ -80,7 +74,6 @@ class RecipeCard extends StatelessWidget {
 
                 const SizedBox(height: 16),
 
-                // CTA button
                 _CtaButton(onPressed: onViewPreparation),
               ],
             ),
@@ -90,10 +83,6 @@ class RecipeCard extends StatelessWidget {
     );
   }
 }
-
-// ───────────────────────────────────────────────────────────
-// Sub-widgets
-// ───────────────────────────────────────────────────────────
 
 class _RecipeImageHeader extends StatelessWidget {
   const _RecipeImageHeader({
@@ -117,7 +106,6 @@ class _RecipeImageHeader extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          // Food photo
           Image.asset(
             imagePath,
             fit: BoxFit.cover,
@@ -131,7 +119,6 @@ class _RecipeImageHeader extends StatelessWidget {
             ),
           ),
 
-          // Gradient overlay (bottom-to-top dark scrim)
           DecoratedBox(
             decoration: BoxDecoration(
               gradient: LinearGradient(
@@ -146,7 +133,6 @@ class _RecipeImageHeader extends StatelessWidget {
             ),
           ),
 
-          // Overlay row (RTL): category+name on RIGHT (first child), rating on LEFT (last child)
           Positioned(
             bottom: 12,
             left: 12,
@@ -154,7 +140,6 @@ class _RecipeImageHeader extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                // Category + name (RTL start = RIGHT)
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
@@ -194,7 +179,6 @@ class _RecipeImageHeader extends StatelessWidget {
 
                 const Spacer(),
 
-                // Rating badge (RTL end = LEFT)
                 Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 8,
@@ -253,7 +237,6 @@ class _StatsBar extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
-        // In RTL: first child is RIGHTMOST, last child is LEFTMOST
         children: [
           _StatItem(
             icon: Icons.access_time_rounded,
@@ -288,7 +271,6 @@ class _StatItem extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          // In RTL: Icon first (right), Text second (left)
           Icon(icon, size: 15, color: AppColors.primary),
           const SizedBox(width: 4),
           Text(
@@ -319,7 +301,6 @@ class _IngredientsPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
-      // In RTL: CrossAxisAlignment.start aligns to the RIGHT
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
@@ -332,7 +313,6 @@ class _IngredientsPanel extends StatelessWidget {
         ),
         const SizedBox(height: 8),
 
-        // Ingredient pills wrapped from RIGHT to LEFT in RTL
         Wrap(
           alignment: WrapAlignment.start,
           spacing: 8,
@@ -390,7 +370,6 @@ class _CtaButton extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 8),
-            // Always point left (←)
             const Icon(Icons.west_rounded, size: 16, color: Colors.white),
           ],
         ),

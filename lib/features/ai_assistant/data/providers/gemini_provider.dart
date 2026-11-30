@@ -4,7 +4,10 @@ import 'package:googleai_dart/googleai_dart.dart';
 class GeminiProvider {
   GeminiProvider({
     String apiKey = const String.fromEnvironment('GEMINI_API_KEY'),
-    String model = const String.fromEnvironment('GEMINI_MODEL'),
+    String model = const String.fromEnvironment(
+      'GEMINI_MODEL',
+      defaultValue: 'gemini-3.1-flash-lite',
+    ),
   }) : _apiKey = apiKey.trim(),
        model = model.trim();
 

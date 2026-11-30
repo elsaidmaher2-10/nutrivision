@@ -18,7 +18,7 @@ class DiscoverView extends StatefulWidget {
 
 class _DiscoverViewState extends State<DiscoverView> {
   int _selectedFilterIndex = 0;
-  final int _tab = 3; // "اكتشف" is index 3 (الرئيسية=0, وجباتي=1, الماسح=2, اكتشف=3, حسابي=4)
+  final int _tab = 3;
 
   final _filters = const [
     'الكل',
@@ -54,11 +54,9 @@ class _DiscoverViewState extends State<DiscoverView> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // ── Search bar
             const DiscoverSearchBar(),
             const SizedBox(height: 16),
 
-            // ── Filter chips
             DiscoverFilterChips(
               filters: _filters,
               selectedIndex: _selectedFilterIndex,
@@ -66,11 +64,9 @@ class _DiscoverViewState extends State<DiscoverView> {
             ),
             const SizedBox(height: 24),
 
-            // ── Section 1: Healthy Alternatives
             const HealthyAlternativesSection(),
             const SizedBox(height: 28),
 
-            // ── Section 2: AI Generated Recipes
             const AiRecipesSection(),
             const SizedBox(height: 16),
           ],

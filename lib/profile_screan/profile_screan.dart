@@ -458,7 +458,6 @@ class _NutritionScreenState extends State<NutritionScreen> {
             body: SafeArea(
               child: Column(
                 children: [
-                  // Header
                   Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 16,
@@ -494,7 +493,6 @@ class _NutritionScreenState extends State<NutritionScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // Welcome
                           Container(
                             padding: const EdgeInsets.all(13),
                             decoration: BoxDecoration(
@@ -539,7 +537,6 @@ class _NutritionScreenState extends State<NutritionScreen> {
 
                           const SizedBox(height: 12),
 
-                          // Progress
                           Row(
                             children: [
                               const Text(
@@ -570,7 +567,6 @@ class _NutritionScreenState extends State<NutritionScreen> {
                             ),
                           ),
 
-                          // Personal information
                           sectionTitle(
                             'البيانات الشخصية',
                             Icons.person_outline,
@@ -636,7 +632,6 @@ class _NutritionScreenState extends State<NutritionScreen> {
                             ],
                           ),
 
-                          // Activity
                           sectionTitle(
                             'ما هو مستوى نشاطك اليومي؟',
                             Icons.directions_run,
@@ -657,7 +652,6 @@ class _NutritionScreenState extends State<NutritionScreen> {
                             ),
                           ),
 
-                          // Goal
                           sectionTitle(
                             'ما هو هدفك الغذائي؟',
                             Icons.flag_outlined,
@@ -682,7 +676,6 @@ class _NutritionScreenState extends State<NutritionScreen> {
                             ),
                           ),
 
-                          // Calories result
                           const SizedBox(height: 12),
 
                           Container(
@@ -744,7 +737,6 @@ class _NutritionScreenState extends State<NutritionScreen> {
 
                                 const SizedBox(height: 15),
 
-                                // Macros progress
                                 if (dailyCalories > 0)
                                   Row(
                                     children: [
@@ -820,7 +812,6 @@ class _NutritionScreenState extends State<NutritionScreen> {
                             ),
                           ),
 
-                          // Food recommendations
                           sectionTitle(
                             'وجبات مقترحة لك',
                             Icons.restaurant_menu,
@@ -835,7 +826,6 @@ class _NutritionScreenState extends State<NutritionScreen> {
 
                           const SizedBox(height: 18),
 
-                          // Save button
                           SizedBox(
                             width: double.infinity,
                             height: 49,

@@ -150,6 +150,13 @@ class AiAssistantCubit extends Cubit<AiAssistantState> {
   }
 
   static String _errorMessage(Object error) {
+    if (error is ApiException && error.statusCode == 404) {
+      return 'موديل الذكاء الاصطناعي المحدد غير متاح. حدّث GEMINI_MODEL ثم أعد تشغيل التطبيق.';
+    }
+    if (error is ApiException &&
+        (error.statusCode == 401 || error.statusCode == 403)) {
+      return 'مفتاح Gemini غير صالح أو غير مصرّح به. تحقق من GEMINI_API_KEY.';
+    }
     if (error is ApiException && error.statusCode == 503) {
       return 'خدمة المساعد مشغولة مؤقتًا. حاول مرة أخرى بعد قليل.';
     }

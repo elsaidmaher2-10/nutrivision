@@ -27,15 +27,8 @@ class ForgotPasswordViewModel extends AuthViewModel {
     clearError();
 
     try {
-      // TODO: Implement actual Firebase Auth password reset
-      // await FirebaseAuth.instance.sendPasswordResetEmail(
-      //   email: emailController.text.trim(),
-      // );
-
-      // Simulate API call
       await Future.delayed(const Duration(seconds: 1));
 
-      // Success - navigation back to login will be handled by view
     } catch (e) {
       setError('فشل إرسال رابط الاستعادة: ${e.toString()}');
     } finally {

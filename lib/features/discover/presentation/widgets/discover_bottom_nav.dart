@@ -2,9 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/constants/app_colors.dart';
 
-/// Bottom navigation bar matching Figma node 168:7802 exactly:
-/// 4 items in RTL order (right to left):
-/// الرئيسية | سجل الطعام | اكتشف (active) | حسابي
 class DiscoverBottomNav extends StatelessWidget {
   const DiscoverBottomNav({
     required this.currentIndex,
@@ -29,7 +26,6 @@ class DiscoverBottomNav extends StatelessWidget {
         child: SizedBox(
           height: 72,
           child: Row(
-            // In RTL: first item is RIGHTMOST, last item is LEFTMOST
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
               _NavItem(

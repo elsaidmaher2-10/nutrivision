@@ -27,7 +27,6 @@ class DiscoverSearchBar extends StatelessWidget {
             fontSize: 16,
             color: AppColors.onSurfaceVariant.withValues(alpha: 0.5),
           ),
-          // Search icon on the left (physical left = leading in RTL)
           prefixIcon: const Icon(
             Icons.search_rounded,
             color: AppColors.onSurfaceVariant,

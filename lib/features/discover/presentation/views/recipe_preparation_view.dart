@@ -4,7 +4,6 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../domain/models/ai_recipe.dart';
 
-/// Preparation Method (طريقة التحضير) screen for a specific AI-suggested recipe.
 class RecipePreparationView extends StatelessWidget {
   const RecipePreparationView({required this.recipe, super.key});
 
@@ -48,21 +47,17 @@ class RecipePreparationView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // ── Recipe image & name hero card
               _RecipeHeroHeader(recipe: recipe),
               const SizedBox(height: 16),
 
-              // ── Prep time, calories & protein stats bar
               _PreparationStatsBar(recipe: recipe),
               const SizedBox(height: 20),
 
-              // ── Full ingredients list with quantities
               _DetailedIngredientsSection(
                 ingredients: recipe.detailedIngredients,
               ),
               const SizedBox(height: 20),
 
-              // ── Numbered preparation steps
               _PreparationStepsSection(steps: recipe.steps),
             ],
           ),

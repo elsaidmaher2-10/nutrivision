@@ -1,5 +1,4 @@
 abstract final class RouteNames {
-  // Auth routes
   static const String splash = '/';
   static const String onboarding = '/onboarding';
   static const String welcome = '/welcome';
@@ -7,7 +6,6 @@ abstract final class RouteNames {
   static const String register = '/register';
   static const String forgotPassword = '/forgot-password';
 
-  // Main app routes
   static const String home = '/home';
   static const String scanner = '/scanner';
   static const String mealDetails = '/meal-details';

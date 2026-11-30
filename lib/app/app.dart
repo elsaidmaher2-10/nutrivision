@@ -26,7 +26,6 @@ class NutriVisionApp extends StatelessWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       builder: (context, child) {
-        // Apply RTL direction for Arabic
         return Directionality(
           textDirection: TextDirection.rtl,
           child: MediaQuery(

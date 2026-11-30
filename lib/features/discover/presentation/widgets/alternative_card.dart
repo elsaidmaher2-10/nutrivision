@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/constants/app_colors.dart';
 
-/// Figma: "Alternative Card 1 / 2" — Before/After food comparison card
 class AlternativeCard extends StatelessWidget {
   const AlternativeCard({
     required this.beforeImagePath,
@@ -44,7 +43,6 @@ class AlternativeCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // ── Before / After comparison row
             Stack(
               clipBehavior: Clip.none,
               children: [
@@ -52,7 +50,6 @@ class AlternativeCard extends StatelessWidget {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      // Before (RIGHT in RTL — first child)
                       Expanded(
                         child: _ImageSide(
                           imagePath: beforeImagePath,
@@ -63,7 +60,6 @@ class AlternativeCard extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 8),
-                      // After (LEFT in RTL — second child)
                       Expanded(
                         child: _ImageSide(
                           imagePath: afterImagePath,
@@ -77,7 +73,6 @@ class AlternativeCard extends StatelessWidget {
                   ),
                 ),
 
-                // ── Savings badge — top-LEFT corner over the After card
                 Positioned(
                   top: -6,
                   left: -4,
@@ -113,7 +108,6 @@ class AlternativeCard extends StatelessWidget {
             ),
             const SizedBox(height: 16),
 
-            // ── Tip box
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               decoration: BoxDecoration(
@@ -138,7 +132,6 @@ class AlternativeCard extends StatelessWidget {
   }
 }
 
-/// One side (before or after) of the comparison
 class _ImageSide extends StatelessWidget {
   const _ImageSide({
     required this.imagePath,
@@ -166,7 +159,6 @@ class _ImageSide extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          // Food image
           ClipRRect(
             borderRadius: BorderRadius.circular(8),
             child: Image.asset(
@@ -184,7 +176,6 @@ class _ImageSide extends StatelessWidget {
           ),
           const SizedBox(height: 8),
 
-          // Food name (centered)
           Text(
             name,
             textAlign: TextAlign.center,
@@ -199,7 +190,6 @@ class _ImageSide extends StatelessWidget {
           ),
           const SizedBox(height: 4),
 
-          // Calories (centered)
           Text(
             '$calories سعرة',
             textAlign: TextAlign.center,

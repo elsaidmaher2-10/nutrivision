@@ -5,11 +5,13 @@ class ScannerControls extends StatelessWidget {
   const ScannerControls({
     required this.onCapture,
     required this.isAnalyzing,
+    this.onPickFromGallery,
     super.key,
   });
 
   final VoidCallback onCapture;
   final bool isAnalyzing;
+  final VoidCallback? onPickFromGallery;
 
   @override
   Widget build(BuildContext context) {
@@ -41,6 +43,25 @@ class ScannerControls extends StatelessWidget {
                   : const Icon(Icons.camera_alt_rounded, color: Colors.white, size: 36),
             ),
           ),
+          if (onPickFromGallery != null) ...[
+            const SizedBox(height: 6),
+            TextButton.icon(
+              onPressed: isAnalyzing ? null : onPickFromGallery,
+              icon: const Icon(
+                Icons.photo_library_outlined,
+                color: Colors.white70,
+                size: 18,
+              ),
+              label: const Text(
+                'اختيار صورة من المعرض',
+                style: TextStyle(
+                  fontFamily: 'Cairo',
+                  color: Colors.white70,
+                  fontSize: 12,
+                ),
+              ),
+            ),
+          ],
         ],
       ),
     );

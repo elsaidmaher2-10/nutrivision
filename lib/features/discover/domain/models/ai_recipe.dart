@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Data model for an AI-suggested recipe shown on the Discover screen
-/// and its dedicated Preparation Method screen.
 class AiRecipe {
   const AiRecipe({
     required this.id,

@@ -13,7 +13,6 @@ class HealthyAlternativesSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // ── Section header (RTL: Title on RIGHT, "عرض الكل" on LEFT)
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -40,7 +39,6 @@ class HealthyAlternativesSection extends StatelessWidget {
         ),
         const SizedBox(height: 16),
 
-        // ── Alternative Card 1: البطاطس المقلية → بطاطس مخبوزة
         const AlternativeCard(
           beforeImagePath: 'assets/images/discover/alt-card1-before.png',
           afterImagePath: 'assets/images/discover/alt-card1-after.png',
@@ -54,7 +52,6 @@ class HealthyAlternativesSection extends StatelessWidget {
         ),
         const SizedBox(height: 16),
 
-        // ── Alternative Card 2: الأرز الأبيض بالشعرية → أرز الكينوا الذهبي
         const AlternativeCard(
           beforeImagePath: 'assets/images/discover/alt-card2-before.png',
           afterImagePath: 'assets/images/discover/alt-card2-after.png',

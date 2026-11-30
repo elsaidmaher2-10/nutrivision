@@ -20,7 +20,6 @@ class DiscoverFilterChips extends StatelessWidget {
       height: 44,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        // In RTL context, reverse: false starts at the RIGHT edge ("الكل" first)
         physics: const BouncingScrollPhysics(),
         itemCount: filters.length,
         separatorBuilder: (_, _) => const SizedBox(width: 8),

@@ -86,7 +86,6 @@ class AiRecipesSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // ── Section header (RTL: Title + AI spark icon on RIGHT, "المزيد" on LEFT)
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -121,7 +120,6 @@ class AiRecipesSection extends StatelessWidget {
         ),
         const SizedBox(height: 16),
 
-        // ── Recipe Card 1 — مسقعة صحية بالفرن (expanded state)
         RecipeCard(
           imagePath: moussaka.imagePath,
           rating: moussaka.rating,
@@ -138,7 +136,6 @@ class AiRecipesSection extends StatelessWidget {
         ),
         const SizedBox(height: 16),
 
-        // ── Recipe Card 2 — شوربة عدس خفيفة (collapsed state)
         RecipeCard(
           imagePath: lentilSoup.imagePath,
           rating: lentilSoup.rating,

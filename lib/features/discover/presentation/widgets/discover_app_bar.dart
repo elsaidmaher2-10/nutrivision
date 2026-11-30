@@ -26,10 +26,8 @@ class DiscoverAppBar extends StatelessWidget implements PreferredSizeWidget {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Row(
-              // In RTL: first child is on the RIGHT, second child is on the LEFT
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                // ── Right side (RTL start): Logo + NutriVision wordmark
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -65,7 +63,6 @@ class DiscoverAppBar extends StatelessWidget implements PreferredSizeWidget {
                   ],
                 ),
 
-                // ── Left side (RTL end): Bell icon + green profile circle
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
