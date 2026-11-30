@@ -18,6 +18,11 @@ import '../../features/nutrition/data/repositories/nutrition_repository_impl.dar
 import '../../features/profile/domain/repositories/profile_repository.dart';
 import '../../features/profile/data/repositories/profile_repository_impl.dart';
 import '../../features/profile/presentation/cubit/profile_cubit.dart';
+import '../../features/ai_assistant/data/providers/gemini_provider.dart';
+import '../../features/ai_assistant/data/tools/assistant_tools.dart';
+import '../../features/ai_assistant/data/repositories/ai_assistant_repository_impl.dart';
+import '../../features/ai_assistant/domain/repositories/ai_assistant_repository.dart';
+import '../../features/ai_assistant/presentation/cubit/ai_assistant_cubit.dart';
 
 final GetIt getIt = GetIt.instance;
 
@@ -64,5 +69,22 @@ Future<void> setupLocator() async {
   );
   getIt.registerFactory<ProfileCubit>(
     () => ProfileCubit(getIt<ProfileRepository>(), getIt<UserSessionService>()),
+  );
+  getIt.registerFactory<GeminiProvider>(() => GeminiProvider());
+  getIt.registerFactory<AssistantTools>(
+    () => AssistantTools(
+      getIt<UserSessionService>(),
+      getIt<ProfileRepository>(),
+      getIt<NutritionRepository>(),
+    ),
+  );
+  getIt.registerFactory<AiAssistantRepository>(
+    () => AiAssistantRepositoryImpl(
+      getIt<GeminiProvider>(),
+      getIt<AssistantTools>(),
+    ),
+  );
+  getIt.registerFactory<AiAssistantCubit>(
+    () => AiAssistantCubit(getIt<AiAssistantRepository>()),
   );
 }

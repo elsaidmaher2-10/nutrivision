@@ -17,4 +17,5 @@ abstract final class RouteNames {
   static const String profileSetup = '/profile-setup';
   static const String discover = '/discover';
   static const String recipePreparation = '/recipe-preparation';
+  static const String aiAssistant = '/ai-assistant';
 }

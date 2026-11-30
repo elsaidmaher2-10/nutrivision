@@ -10,11 +10,7 @@ import '../cubit/home_cubit.dart';
 import '../cubit/home_state.dart';
 
 class HomeContent extends StatelessWidget {
-  const HomeContent({
-    required this.state,
-    this.userProfile,
-    super.key,
-  });
+  const HomeContent({required this.state, this.userProfile, super.key});
 
   final HomeState state;
   final UserProfile? userProfile;
@@ -27,18 +23,18 @@ class HomeContent extends StatelessWidget {
       target <= 0 ? 0 : (current / target).clamp(0.0, 1.0).toDouble();
 
   String _mealTypeLabel(MealType type) => switch (type) {
-        MealType.breakfast => 'فطور',
-        MealType.lunch => 'غداء',
-        MealType.dinner => 'عشاء',
-        MealType.snack => 'سناك',
-      };
+    MealType.breakfast => 'فطور',
+    MealType.lunch => 'غداء',
+    MealType.dinner => 'عشاء',
+    MealType.snack => 'سناك',
+  };
 
   IconData _mealIcon(MealType type) => switch (type) {
-        MealType.breakfast => Icons.free_breakfast_outlined,
-        MealType.lunch => Icons.restaurant_outlined,
-        MealType.dinner => Icons.nightlight_outlined,
-        MealType.snack => Icons.eco_outlined,
-      };
+    MealType.breakfast => Icons.free_breakfast_outlined,
+    MealType.lunch => Icons.restaurant_outlined,
+    MealType.dinner => Icons.nightlight_outlined,
+    MealType.snack => Icons.eco_outlined,
+  };
 
   String _timeLabel(DateTime dateTime) {
     final hour = dateTime.hour % 12 == 0 ? 12 : dateTime.hour % 12;
@@ -84,62 +80,62 @@ class HomeContent extends StatelessWidget {
     );
   }
 
-  Future<void> _showMealDetails(BuildContext context, MealEntry meal) =>
-      _showSheet(
-        context,
-        Builder(
-          builder: (sheetContext) => Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
+  Future<void> _showMealDetails(
+    BuildContext context,
+    MealEntry meal,
+  ) => _showSheet(
+    context,
+    Builder(
+      builder: (sheetContext) => Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
             children: [
-              Row(
-                children: [
-                  Icon(_mealIcon(meal.mealType), color: AppColors.primary),
-                  const SizedBox(width: 8),
-                  Text(
-                    '${_mealTypeLabel(meal.mealType)} • ${_timeLabel(meal.loggedAt)}',
-                    style: const TextStyle(
-                      fontSize: 17,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              Text(meal.name),
-              const SizedBox(height: 10),
+              Icon(_mealIcon(meal.mealType), color: AppColors.primary),
+              const SizedBox(width: 8),
               Text(
-                '${meal.calories} سعرة • بروتين ${meal.proteinG.toInt()}g • كارب ${meal.carbsG.toInt()}g • دهون ${meal.fatG.toInt()}g',
-                style: const TextStyle(fontWeight: FontWeight.w600),
-              ),
-              const SizedBox(height: 16),
-              SizedBox(
-                width: double.infinity,
-                child: OutlinedButton.icon(
-                  onPressed: () async {
-                    final error = await context
-                        .read<HomeCubit>()
-                        .deleteMeal(meal);
-                    if (!context.mounted) return;
-                    if (error == null) {
-                      Navigator.pop(sheetContext);
-                    } else {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(error)),
-                      );
-                    }
-                  },
-                  icon: const Icon(Icons.delete_outline, color: Colors.red),
-                  label: const Text(
-                    'حذف الوجبة',
-                    style: TextStyle(color: Colors.red),
-                  ),
+                '${_mealTypeLabel(meal.mealType)} • ${_timeLabel(meal.loggedAt)}',
+                style: const TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.bold,
                 ),
               ),
             ],
           ),
-        ),
-      );
+          const SizedBox(height: 8),
+          Text(meal.name),
+          const SizedBox(height: 10),
+          Text(
+            '${meal.calories} سعرة • بروتين ${meal.proteinG.toInt()}g • كارب ${meal.carbsG.toInt()}g • دهون ${meal.fatG.toInt()}g',
+            style: const TextStyle(fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 16),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: () async {
+                final error = await context.read<HomeCubit>().deleteMeal(meal);
+                if (!context.mounted) return;
+                if (error == null) {
+                  Navigator.pop(sheetContext);
+                } else {
+                  ScaffoldMessenger.of(
+                    context,
+                  ).showSnackBar(SnackBar(content: Text(error)));
+                }
+              },
+              icon: const Icon(Icons.delete_outline, color: Colors.red),
+              label: const Text(
+                'حذف الوجبة',
+                style: TextStyle(color: Colors.red),
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -188,6 +184,14 @@ class HomeContent extends StatelessWidget {
               ),
             ),
             IconButton(
+              tooltip: 'مساعد التغذية الذكي',
+              onPressed: () => context.push(RouteNames.aiAssistant),
+              icon: const Icon(
+                Icons.auto_awesome_rounded,
+                color: AppColors.primary,
+              ),
+            ),
+            IconButton(
               onPressed: () => _showNotifications(context),
               icon: const Icon(Icons.notifications_none_rounded),
             ),
@@ -201,10 +205,7 @@ class HomeContent extends StatelessWidget {
                     ? null
                     : NetworkImage(photoUrl),
                 child: photoUrl == null || photoUrl.isEmpty
-                    ? const Icon(
-                        Icons.person_outline,
-                        color: AppColors.primary,
-                      )
+                    ? const Icon(Icons.person_outline, color: AppColors.primary)
                     : null,
               ),
             ),

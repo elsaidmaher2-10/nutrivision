@@ -8,6 +8,7 @@ import '../../features/alternatives/presentation/views/alternatives_view.dart';
 import '../../features/discover/domain/models/ai_recipe.dart';
 import '../../features/discover/presentation/views/discover_view.dart';
 import '../../features/discover/presentation/views/recipe_preparation_view.dart';
+import '../../features/ai_assistant/presentation/views/ai_assistant_view.dart';
 import '../../profile_screan/profile_screan.dart';
 
 List<RouteBase> get mainRoutes => [
@@ -44,8 +45,11 @@ List<RouteBase> get mainRoutes => [
   ),
   GoRoute(
     path: RouteNames.recipePreparation,
-    builder: (context, state) => RecipePreparationView(
-      recipe: state.extra as AiRecipe,
-    ),
+    builder: (context, state) =>
+        RecipePreparationView(recipe: state.extra as AiRecipe),
+  ),
+  GoRoute(
+    path: RouteNames.aiAssistant,
+    builder: (context, state) => const AiAssistantView(),
   ),
 ];
