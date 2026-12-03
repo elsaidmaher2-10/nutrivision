@@ -51,3 +51,8 @@ development and testing only. Production deployments should call Gemini
 through an authenticated backend proxy that stores and restricts the key
 server-side. This Gemini Developer API key is separate from the Firebase API
 key.
+
+
+## Infographic
+
+<img width="1672" height="941" alt="NutriVision_ Smart Nutrition App Infographic" src="https://github.com/user-attachments/assets/4650a9f1-6298-4d6d-befb-62ecf7dc03af" />
