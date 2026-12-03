@@ -32,3 +32,8 @@ collaboration easier and keep the code maintainable.
 ## Team
 
 NutriVision is developed collaboratively by a team of six developers.
+
+## Infographic
+
+<img width="1672" height="941" alt="NutriVision_ Smart Nutrition App Infographic" src="https://github.com/user-attachments/assets/4650a9f1-6298-4d6d-befb-62ecf7dc03af" />
+
